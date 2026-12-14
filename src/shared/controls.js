@@ -5,8 +5,16 @@
  * Blöcken mit denselben Komponenten eingestellt.
  */
 import { __ } from '@wordpress/i18n';
-import { PanelBody, ToggleControl, Button } from '@wordpress/components';
+import {
+	PanelBody,
+	ToggleControl,
+	Button,
+	ComboboxControl,
+	Spinner,
+} from '@wordpress/components';
 import { PanelColorSettings } from '@wordpress/block-editor';
+import { useSelect } from '@wordpress/data';
+import { store as coreStore } from '@wordpress/core-data';
 
 const settings = window.esecomTeam || {};
 
@@ -451,4 +459,133 @@ export function ManageLink() {
 			</a>
 		</p>
 	) : null;
+}
+
+/**
+ * Alle veröffentlichten Mitarbeiter für Auswahlfelder (null = lädt noch).
+ *
+ * @return {Array<{value: number, label: string}>|null} Optionen.
+ */
+function useMemberOptions() {
+	return useSelect( ( select ) => {
+		const members = select( coreStore ).getEntityRecords(
+			'postType',
+			'esecom_team_member',
+			{
+				per_page: -1,
+				status: 'publish',
+				orderby: 'title',
+				order: 'asc',
+				_fields: 'id,meta',
+			}
+		);
+		return members
+			? members.map( ( m ) => ( {
+					value: m.id,
+					label: [
+						[
+							m.meta?.esecom_team_title,
+							m.meta?.esecom_team_first_name,
+							m.meta?.esecom_team_last_name,
+						]
+							.filter( Boolean )
+							.join( ' ' ) || `#${ m.id }`,
+						m.meta?.esecom_team_position,
+					]
+						.filter( Boolean )
+						.join( ' – ' ),
+			  } ) )
+			: null;
+	}, [] );
+}
+
+/**
+ * Auswahl eines Mitarbeiters mit Suche.
+ *
+ * @param {Object}   props
+ * @param {number}   props.value    Gewählte ID.
+ * @param {Function} props.onChange Änderung.
+ */
+export function MemberPicker( { value, onChange } ) {
+	const options = useMemberOptions();
+
+	if ( ! options ) {
+		return <Spinner />;
+	}
+
+	return (
+		<ComboboxControl
+			__nextHasNoMarginBottom
+			label={ __( 'Staff member', 'esecom-team' ) }
+			value={ value || null }
+			onChange={ ( id ) => onChange( Number( id ) || 0 ) }
+			options={ options }
+			help={
+				options.length
+					? __( 'Type to search.', 'esecom-team' )
+					: __( 'No staff members created yet.', 'esecom-team' )
+			}
+		/>
+	);
+}
+
+/**
+ * Auswahl mehrerer Mitarbeiter: Suchfeld zum Hinzufügen, darunter die Liste.
+ *
+ * @param {Object}   props
+ * @param {string}   props.label    Überschrift.
+ * @param {number[]} props.value    Gewählte IDs.
+ * @param {Function} props.onChange Änderung.
+ * @param {string}   props.help     Hinweis.
+ */
+export function MemberListPicker( { label, value, onChange, help } ) {
+	const options = useMemberOptions();
+
+	if ( ! options ) {
+		return <Spinner />;
+	}
+
+	const labels = Object.fromEntries(
+		options.map( ( o ) => [ o.value, o.label ] )
+	);
+
+	return (
+		<div className="esecom-team-memberlist">
+			<ComboboxControl
+				__nextHasNoMarginBottom
+				label={ label }
+				value={ null }
+				onChange={ ( id ) =>
+					id && onChange( [ ...value, Number( id ) ] )
+				}
+				options={ options.filter(
+					( o ) => ! value.includes( o.value )
+				) }
+				placeholder={ __( 'Search and add …', 'esecom-team' ) }
+			/>
+			{ value.length > 0 && (
+				<ul className="esecom-team-memberlist__items">
+					{ value.map( ( id ) => (
+						<li key={ id }>
+							<span>
+								{ labels[ id ] ||
+									__( '(deleted or draft)', 'esecom-team' ) }
+							</span>
+							<Button
+								icon="no-alt"
+								size="small"
+								label={ __( 'Remove', 'esecom-team' ) }
+								onClick={ () =>
+									onChange(
+										value.filter( ( v ) => v !== id )
+									)
+								}
+							/>
+						</li>
+					) ) }
+				</ul>
+			) }
+			{ help && <p className="esecom-team-tiles__help">{ help }</p> }
+		</div>
+	);
 }

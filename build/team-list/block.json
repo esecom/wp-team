@@ -38,6 +38,13 @@
         "type": "number"
       }
     },
+    "extraMembers": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "number"
+      }
+    },
     "orderBy": {
       "type": "string",
       "default": "manual"

@@ -16,6 +16,7 @@ import {
 	FieldsPanel,
 	AccentPanel,
 	ManageLink,
+	MemberListPicker,
 } from '../shared/controls';
 
 /**
@@ -75,6 +76,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	const {
 		departments,
 		locations,
+		extraMembers,
 		orderBy,
 		limit,
 		columns,
@@ -140,6 +142,20 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 						help={ __(
 							'Nothing selected = all locations.',
+							'esecom-team'
+						) }
+					/>
+					<MemberListPicker
+						label={ __(
+							'Additional staff members',
+							'esecom-team'
+						) }
+						value={ extraMembers }
+						onChange={ ( value ) =>
+							setAttributes( { extraMembers: value } )
+						}
+						help={ __(
+							'Shown in addition to the selection above, e.g. all of sales plus the managing director.',
 							'esecom-team'
 						) }
 					/>

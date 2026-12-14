@@ -65,3 +65,28 @@
 		pointer-events: none;
 	}
 }
+
+.esecom-team-memberlist {
+	margin-bottom: 16px;
+
+	&__items {
+		margin: 8px 0 0;
+		padding: 0;
+		list-style: none;
+		border: 1px solid #ddd;
+		border-radius: 2px;
+
+		li {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 4px;
+			margin: 0;
+			padding: 2px 2px 2px 8px;
+
+			& + li {
+				border-top: 1px solid #f0f0f0;
+			}
+		}
+	}
+}

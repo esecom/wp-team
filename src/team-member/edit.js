@@ -1,70 +1,14 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
-import {
-	PanelBody,
-	ComboboxControl,
-	TextControl,
-	Placeholder,
-	Spinner,
-} from '@wordpress/components';
-import { useSelect } from '@wordpress/data';
-import { store as coreStore } from '@wordpress/core-data';
+import { PanelBody, TextControl, Placeholder } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
 import {
 	DesignPanel,
 	FieldsPanel,
 	AccentPanel,
 	ManageLink,
+	MemberPicker,
 } from '../shared/controls';
-
-/**
- * Auswahl eines Mitarbeiters mit Suche.
- *
- * @param {Object}   props
- * @param {number}   props.value    Gewählte ID.
- * @param {Function} props.onChange Änderung.
- */
-function MemberPicker( { value, onChange } ) {
-	const members = useSelect(
-		( select ) =>
-			select( coreStore ).getEntityRecords(
-				'postType',
-				'esecom_team_member',
-				{
-					per_page: -1,
-					status: 'publish',
-					orderby: 'title',
-					order: 'asc',
-					_fields: 'id,title,meta',
-				}
-			),
-		[]
-	);
-
-	if ( ! members ) {
-		return <Spinner />;
-	}
-
-	return (
-		<ComboboxControl
-			__nextHasNoMarginBottom
-			label={ __( 'Staff member', 'esecom-team' ) }
-			value={ value || null }
-			onChange={ ( id ) => onChange( Number( id ) || 0 ) }
-			options={ members.map( ( m ) => ( {
-				value: m.id,
-				label: [ m.title?.rendered, m.meta?.esecom_team_position ]
-					.filter( Boolean )
-					.join( ' – ' ),
-			} ) ) }
-			help={
-				members.length
-					? __( 'Type to search.', 'esecom-team' )
-					: __( 'No staff members created yet.', 'esecom-team' )
-			}
-		/>
-	);
-}
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { memberId, heading } = attributes;

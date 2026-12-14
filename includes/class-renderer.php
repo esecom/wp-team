@@ -292,14 +292,26 @@ class Renderer {
 	public static function team( array $attributes ): string {
 		$o       = self::options( $attributes );
 		$depts   = array_map( 'intval', (array) ( $attributes['departments'] ?? array() ) );
+		$extra   = array_map( 'intval', (array) ( $attributes['extraMembers'] ?? array() ) );
 		$members = Post_Type::query(
 			array(
 				'departments' => $depts,
 				'locations'   => array_map( 'intval', (array) ( $attributes['locations'] ?? array() ) ),
+				'add_ids'     => $extra,
 				'order_by'    => (string) ( $attributes['orderBy'] ?? 'manual' ),
 				'limit'       => (int) ( $attributes['limit'] ?? 0 ),
 			)
 		);
+
+		// Abteilungen zusätzlich gewählter Mitarbeiter gehören in Filter und Gruppen.
+		if ( $depts && $extra ) {
+			foreach ( $members as $member ) {
+				if ( in_array( $member->id(), $extra, true ) ) {
+					$depts = array_merge( $depts, wp_list_pluck( $member->terms( Post_Type::DEPARTMENT ), 'term_id' ) );
+				}
+			}
+			$depts = array_values( array_unique( array_map( 'intval', $depts ) ) );
+		}
 
 		if ( ! $members ) {
 			return self::notice( __( 'No staff members found. Add staff members under “Team” or change the block filters.', 'esecom-team' ) );
@@ -321,7 +333,7 @@ class Renderer {
 		}
 
 		if ( ! empty( $attributes['groupByDepartment'] ) && $terms ) {
-			$tag      = in_array( $attributes['groupHeadingTag'] ?? 'h2', array( 'h2', 'h3', 'h4' ), true ) ? $attributes['groupHeadingTag'] : 'h2';
+			$tag      = in_array( $attributes['groupHeadingTag'] ?? 'h2', array( 'h2', 'h3', 'h4' ), true ) ? $attributes['groupHeadingTag'] ?? 'h2' : 'h2';
 			$assigned = array();
 			foreach ( $terms as $term ) {
 				$group = array_filter(

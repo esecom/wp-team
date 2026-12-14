@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ESeCom Team – Staff Directory & Contact Persons 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/esecom/wp-team/issues\n"
-"Last-Translator: ES eCommerce <support@esecom.de>\n"
-"Language-Team: ES eCommerce <support@esecom.de>\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/esecom-team\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T13:44:41+01:00\n"
+"POT-Creation-Date: 2026-12-14T14:27:45+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: esecom-team\n"
@@ -449,35 +449,35 @@ msgstr ""
 msgid "Profile"
 msgstr ""
 
-#: includes/class-renderer.php:305
+#: includes/class-renderer.php:317
 msgid "No staff members found. Add staff members under “Team” or change the block filters."
 msgstr ""
 
-#: includes/class-renderer.php:317
+#: includes/class-renderer.php:329
 msgid "Search team"
 msgstr ""
 
-#: includes/class-renderer.php:319
+#: includes/class-renderer.php:331
 msgid "Name, position or department …"
 msgstr ""
 
-#: includes/class-renderer.php:349
+#: includes/class-renderer.php:361
 msgid "Others"
 msgstr ""
 
-#: includes/class-renderer.php:357
+#: includes/class-renderer.php:369
 msgid "No matching staff members found."
 msgstr ""
 
-#: includes/class-renderer.php:414
+#: includes/class-renderer.php:426
 msgid "Filter by department"
 msgstr ""
 
-#: includes/class-renderer.php:415
+#: includes/class-renderer.php:427
 msgid "All"
 msgstr ""
 
-#: includes/class-renderer.php:437
+#: includes/class-renderer.php:449
 msgid "Please select a staff member in the block."
 msgstr ""
 
@@ -577,6 +577,18 @@ msgid "Manage staff members ↗"
 msgstr ""
 
 #: build/team-list/index.js:1
+msgid "Search and add …"
+msgstr ""
+
+#: build/team-list/index.js:1
+msgid "(deleted or draft)"
+msgstr ""
+
+#: build/team-list/index.js:1
+msgid "Remove"
+msgstr ""
+
+#: build/team-list/index.js:1
 msgid "None created yet."
 msgstr ""
 
@@ -598,6 +610,14 @@ msgstr ""
 
 #: build/team-list/index.js:1
 msgid "Nothing selected = all locations."
+msgstr ""
+
+#: build/team-list/index.js:1
+msgid "Additional staff members"
+msgstr ""
+
+#: build/team-list/index.js:1
+msgid "Shown in addition to the selection above, e.g. all of sales plus the managing director."
 msgstr ""
 
 #: build/team-list/index.js:1

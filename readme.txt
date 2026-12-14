@@ -28,6 +28,7 @@ ESeCom Team adds a clean staff directory to WordPress. Staff members are maintai
 = Team Overview block =
 
 * Show all staff members or only selected departments and locations
+* Add individual staff members to that selection, e.g. all of sales plus the managing director for a project page
 * 1 to 6 columns, automatically fewer on small screens
 * Sort by custom order, last name or first name
 * Department filter buttons and a live search field

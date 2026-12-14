@@ -449,35 +449,35 @@ msgstr "Kontakt von %s speichern (vCard)"
 msgid "Profile"
 msgstr "Profil"
 
-#: includes/class-renderer.php:305
+#: includes/class-renderer.php:317
 msgid "No staff members found. Add staff members under “Team” or change the block filters."
 msgstr "Keine Mitarbeiter gefunden. Lege unter „Team“ Mitarbeiter an oder ändere die Filter des Blocks."
 
-#: includes/class-renderer.php:317
+#: includes/class-renderer.php:329
 msgid "Search team"
 msgstr "Team durchsuchen"
 
-#: includes/class-renderer.php:319
+#: includes/class-renderer.php:331
 msgid "Name, position or department …"
 msgstr "Name, Position oder Abteilung …"
 
-#: includes/class-renderer.php:349
+#: includes/class-renderer.php:361
 msgid "Others"
 msgstr "Weitere"
 
-#: includes/class-renderer.php:357
+#: includes/class-renderer.php:369
 msgid "No matching staff members found."
 msgstr "Keine passenden Mitarbeiter gefunden."
 
-#: includes/class-renderer.php:414
+#: includes/class-renderer.php:426
 msgid "Filter by department"
 msgstr "Nach Abteilung filtern"
 
-#: includes/class-renderer.php:415
+#: includes/class-renderer.php:427
 msgid "All"
 msgstr "Alle"
 
-#: includes/class-renderer.php:437
+#: includes/class-renderer.php:449
 msgid "Please select a staff member in the block."
 msgstr "Bitte im Block einen Mitarbeiter auswählen."
 
@@ -731,3 +731,23 @@ msgstr "ansprechpartner"
 msgctxt "block keyword"
 msgid "kontakt"
 msgstr "kontakt"
+
+#: build/team-list/index.js:1
+msgid "Search and add …"
+msgstr "Suchen und hinzufügen …"
+
+#: build/team-list/index.js:1
+msgid "(deleted or draft)"
+msgstr "(gelöscht oder Entwurf)"
+
+#: build/team-list/index.js:1
+msgid "Remove"
+msgstr "Entfernen"
+
+#: build/team-list/index.js:1
+msgid "Additional staff members"
+msgstr "Zusätzliche Mitarbeiter"
+
+#: build/team-list/index.js:1
+msgid "Shown in addition to the selection above, e.g. all of sales plus the managing director."
+msgstr "Werden zusätzlich zur Auswahl oben angezeigt, z. B. alle aus dem Vertrieb plus die Geschäftsführung."

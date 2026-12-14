@@ -204,7 +204,11 @@ class Post_Type {
 	/**
 	 * Mitarbeiter abfragen.
 	 *
-	 * @param array{departments?: int[], locations?: int[], order_by?: string, limit?: int, include_hidden?: bool, ids?: int[]} $args Filter.
+	 * Mit `add_ids` kommen einzelne Mitarbeiter zur Auswahl nach Abteilung/Standort
+	 * hinzu (z. B. „alle aus dem Vertrieb + die Geschäftsführerin“). Ausdrücklich
+	 * gewählte Mitarbeiter werden auch angezeigt, wenn sie in Listen ausgeblendet sind.
+	 *
+	 * @param array{departments?: int[], locations?: int[], order_by?: string, limit?: int, include_hidden?: bool, ids?: int[], add_ids?: int[]} $args Filter.
 	 * @return Member[]
 	 */
 	public static function query( array $args = array() ): array {
@@ -248,6 +252,22 @@ class Post_Type {
 					'terms'    => array_map( 'intval', $args[ $key ] ),
 				);
 			}
+		}
+
+		$add_ids = array_filter( array_map( 'intval', (array) ( $args['add_ids'] ?? array() ) ) );
+		if ( $add_ids ) {
+			$matched             = get_posts(
+				array_merge(
+					$query,
+					array(
+						'fields'         => 'ids',
+						'posts_per_page' => -1,
+					)
+				)
+			);
+			$query['post__in']   = array_values( array_unique( array_merge( array_map( 'intval', $matched ), $add_ids ) ) );
+			$query['tax_query']  = array(); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+			$query['meta_query'] = array(); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 		}
 
 		switch ( $args['order_by'] ?? 'manual' ) {
