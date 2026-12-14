@@ -1,0 +1,733 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ESeCom Team – Staff Directory & Contact Persons 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/esecom/wp-team/issues\n"
+"Last-Translator: ES eCommerce <support@esecom.de>\n"
+"Language-Team: ES eCommerce <support@esecom.de>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-14T13:42:13+01:00\n"
+"PO-Revision-Date: 2026-12-14 14:00+0100\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: esecom-team\n"
+
+#. Plugin Name of the plugin
+#: esecom-team.php
+msgid "ESeCom Team – Staff Directory & Contact Persons"
+msgstr "ESeCom Team – Mitarbeiter & Ansprechpartner"
+
+#. Plugin URI of the plugin
+#: esecom-team.php
+msgid "https://github.com/esecom/wp-team"
+msgstr ""
+
+#. Description of the plugin
+#: esecom-team.php
+msgid "Manage your team as staff members with photo, position, department and contact details, and show them with blocks for team overviews and single contact persons."
+msgstr "Mitarbeiter und Team verwalten: eigener Inhaltstyp mit Foto, Position, Abteilung und Kontaktdaten sowie Blöcke für die Team-Übersicht und einzelne Ansprechpartner."
+
+#. Author of the plugin
+#: esecom-team.php
+#: includes/class-blocks.php:62
+msgid "ES eCommerce"
+msgstr "ES eCommerce"
+
+#. Author URI of the plugin
+#: esecom-team.php
+msgid "https://es-ecommerce.de"
+msgstr ""
+
+#: admin/class-admin.php:57
+#: admin/class-meta-box.php:43
+#: includes/class-post-type.php:99
+msgid "Photo"
+msgstr "Foto"
+
+#: admin/class-admin.php:58
+#: admin/class-admin.php:191
+msgid "Name"
+msgstr "Name"
+
+#: admin/class-admin.php:59
+#: includes/class-member.php:79
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Position"
+msgstr "Position"
+
+#: admin/class-admin.php:68
+#: includes/class-member.php:99
+msgid "Contact"
+msgstr "Kontakt"
+
+#: admin/class-admin.php:95
+msgid "hidden in overviews"
+msgstr "in Übersichten ausgeblendet"
+
+#: admin/class-admin.php:200
+msgid "Staff member saved."
+msgstr "Mitarbeiter gespeichert."
+
+#: admin/class-admin.php:202
+#: includes/class-post-type.php:103
+msgid "Staff member published."
+msgstr "Mitarbeiter veröffentlicht."
+
+#: admin/class-meta-box.php:68
+#: build/team-member/index.js:1
+msgid "Detailed description"
+msgstr "Ausführliche Beschreibung"
+
+#: admin/class-meta-box.php:83
+msgid "Optional. Shown on the profile page and in the staff member block when “Detailed description” is enabled there."
+msgstr "Optional. Erscheint auf der Profilseite und im Mitarbeiter-Block, wenn dort „Ausführliche Beschreibung“ eingeschaltet ist."
+
+#: admin/class-meta-box.php:198
+msgid "(no name)"
+msgstr "(ohne Namen)"
+
+#: admin/class-order-page.php:40
+#: admin/class-order-page.php:41
+msgid "Order"
+msgstr "Reihenfolge"
+
+#: admin/class-order-page.php:66
+msgid "Saving …"
+msgstr "Wird gespeichert …"
+
+#: admin/class-order-page.php:67
+msgid "Order saved."
+msgstr "Reihenfolge gespeichert."
+
+#: admin/class-order-page.php:68
+msgid "Saving failed. Please reload the page."
+msgstr "Speichern fehlgeschlagen. Bitte Seite neu laden."
+
+#: admin/class-order-page.php:80
+msgid "Staff member order"
+msgstr "Reihenfolge der Mitarbeiter"
+
+#: admin/class-order-page.php:83
+msgid "Drag staff members to the desired position. The order is saved immediately and applies to all blocks sorted by “Custom order”."
+msgstr "Mitarbeiter mit der Maus an die gewünschte Stelle ziehen. Die Reihenfolge wird sofort gespeichert und gilt für alle Blöcke mit der Sortierung „Eigene Reihenfolge“."
+
+#: admin/class-order-page.php:88
+msgid "No published staff members yet."
+msgstr "Noch keine veröffentlichten Mitarbeiter."
+
+#: admin/class-settings-page.php:39
+#: admin/class-settings-page.php:155
+msgid "Team settings"
+msgstr "Team-Einstellungen"
+
+#: admin/class-settings-page.php:40
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: admin/class-settings-page.php:76
+msgid "Appearance"
+msgstr "Darstellung"
+
+#: admin/class-settings-page.php:77
+msgid "Data"
+msgstr "Daten"
+
+#: admin/class-settings-page.php:80
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Accent color"
+msgstr "Akzentfarbe"
+
+#: admin/class-settings-page.php:80
+msgid "Used for links, icons and filters. Can be overridden per block."
+msgstr "Für Links, Symbole und Filter. Kann je Block überschrieben werden."
+
+#: admin/class-settings-page.php:81
+msgid "Profile pages"
+msgstr "Profilseiten"
+
+#: admin/class-settings-page.php:81
+msgid "Each staff member gets their own page that the blocks can link to."
+msgstr "Jeder Mitarbeiter bekommt eine eigene Seite, die Blöcke können darauf verlinken."
+
+#: admin/class-settings-page.php:82
+msgid "Profile page address"
+msgstr "Adresse der Profilseiten"
+
+#: admin/class-settings-page.php:83
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "vCard download"
+msgstr "vCard-Download"
+
+#: admin/class-settings-page.php:83
+msgid "Visitors can save contacts as a .vcf file (icon in the card)."
+msgstr "Besucher können Kontakte als .vcf speichern (Symbol in der Karte)."
+
+#: admin/class-settings-page.php:84
+msgid "When deleting the plugin"
+msgstr "Beim Löschen des Plugins"
+
+#: admin/class-settings-page.php:84
+msgid "Remove all staff members, departments, locations and settings. Photos in the media library are kept."
+msgstr "Alle Mitarbeiter, Abteilungen, Standorte und Einstellungen entfernen. Fotos in der Mediathek bleiben erhalten."
+
+#: includes/class-member.php:43
+msgid "Person"
+msgstr "Person"
+
+#: includes/class-member.php:46
+msgid "Salutation"
+msgstr "Anrede"
+
+#: includes/class-member.php:49
+msgid "– none –"
+msgstr "– keine –"
+
+#: includes/class-member.php:50
+msgid "Ms."
+msgstr "Frau"
+
+#: includes/class-member.php:51
+msgid "Mr."
+msgstr "Herr"
+
+#: includes/class-member.php:56
+msgid "Title"
+msgstr "Titel"
+
+#: includes/class-member.php:58
+msgid "e.g. Dr."
+msgstr "z. B. Dr."
+
+#: includes/class-member.php:62
+msgid "First name"
+msgstr "Vorname"
+
+#: includes/class-member.php:68
+msgid "Last name"
+msgstr "Nachname"
+
+#: includes/class-member.php:76
+msgid "Role"
+msgstr "Funktion"
+
+#: includes/class-member.php:81
+msgid "e.g. Head of Sales"
+msgstr "z. B. Leitung Vertrieb"
+
+#: includes/class-member.php:85
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Responsibilities / short info"
+msgstr "Zuständigkeiten / Kurzinfo"
+
+#: includes/class-member.php:87
+msgid "One or two sentences, shown in the team overview."
+msgstr "Ein bis zwei Sätze, erscheinen in der Team-Übersicht."
+
+#: includes/class-member.php:91
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Languages"
+msgstr "Sprachen"
+
+#: includes/class-member.php:93
+msgid "e.g. English, German"
+msgstr "z. B. Deutsch, Englisch"
+
+#: includes/class-member.php:102
+#: includes/class-renderer.php:204
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Phone"
+msgstr "Telefon"
+
+#: includes/class-member.php:108
+#: includes/class-renderer.php:205
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Mobile"
+msgstr "Mobil"
+
+#: includes/class-member.php:114
+#: includes/class-renderer.php:225
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Email"
+msgstr "E-Mail"
+
+#: includes/class-member.php:119
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#: includes/class-member.php:125
+msgid "XING"
+msgstr "XING"
+
+#: includes/class-member.php:133
+msgid "Display"
+msgstr "Anzeige"
+
+#: includes/class-member.php:136
+msgid "Photo focus"
+msgstr "Bildausschnitt des Fotos"
+
+#: includes/class-member.php:139
+msgid "Top (keeps the head visible)"
+msgstr "Oben (Kopf bleibt sichtbar)"
+
+#: includes/class-member.php:140
+msgid "Center"
+msgstr "Mitte"
+
+#: includes/class-member.php:141
+msgid "Bottom"
+msgstr "Unten"
+
+#: includes/class-member.php:144
+msgid "Important when the photo is cropped square or landscape."
+msgstr "Wichtig, wenn das Foto quadratisch oder im Querformat zugeschnitten wird."
+
+#: includes/class-member.php:148
+msgid "Hide in team overviews"
+msgstr "In Team-Übersichten ausblenden"
+
+#: includes/class-member.php:150
+msgid "Then only shown in the single staff member block, e.g. for contact persons who should not appear in the team grid."
+msgstr "Erscheint dann nur noch im Einzel-Block, z. B. für Ansprechpartner ohne Platz im Team-Raster."
+
+#: includes/class-post-type.php:87
+msgid "Staff members"
+msgstr "Mitarbeiter"
+
+#: includes/class-post-type.php:88
+#: build/team-member/index.js:1
+msgid "Staff member"
+msgstr "Mitarbeiter"
+
+#: includes/class-post-type.php:89
+msgid "Team"
+msgstr "Team"
+
+#: includes/class-post-type.php:90
+msgid "All staff members"
+msgstr "Alle Mitarbeiter"
+
+#: includes/class-post-type.php:91
+msgid "Add new"
+msgstr "Neu hinzufügen"
+
+#: includes/class-post-type.php:92
+msgid "Add new staff member"
+msgstr "Neuen Mitarbeiter hinzufügen"
+
+#: includes/class-post-type.php:93
+msgid "Edit staff member"
+msgstr "Mitarbeiter bearbeiten"
+
+#: includes/class-post-type.php:94
+msgid "New staff member"
+msgstr "Neuer Mitarbeiter"
+
+#: includes/class-post-type.php:95
+msgid "View profile"
+msgstr "Profil ansehen"
+
+#: includes/class-post-type.php:96
+msgid "Search staff members"
+msgstr "Mitarbeiter suchen"
+
+#: includes/class-post-type.php:97
+msgid "No staff members found."
+msgstr "Keine Mitarbeiter gefunden."
+
+#: includes/class-post-type.php:98
+msgid "No staff members found in trash."
+msgstr "Keine Mitarbeiter im Papierkorb."
+
+#: includes/class-post-type.php:100
+msgid "Set photo"
+msgstr "Foto auswählen"
+
+#: includes/class-post-type.php:101
+msgid "Remove photo"
+msgstr "Foto entfernen"
+
+#: includes/class-post-type.php:102
+msgid "Use as photo"
+msgstr "Als Foto verwenden"
+
+#: includes/class-post-type.php:104
+msgid "Staff member updated."
+msgstr "Mitarbeiter aktualisiert."
+
+#: includes/class-post-type.php:127
+#: build/team-list/index.js:1
+msgid "Departments"
+msgstr "Abteilungen"
+
+#: includes/class-post-type.php:128
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Department"
+msgstr "Abteilung"
+
+#: includes/class-post-type.php:129
+msgid "Add new department"
+msgstr "Neue Abteilung"
+
+#: includes/class-post-type.php:130
+msgid "All departments"
+msgstr "Alle Abteilungen"
+
+#: includes/class-post-type.php:131
+msgid "Edit department"
+msgstr "Abteilung bearbeiten"
+
+#: includes/class-post-type.php:132
+msgid "Search departments"
+msgstr "Abteilungen durchsuchen"
+
+#: includes/class-post-type.php:135
+#: build/team-list/index.js:1
+msgid "Locations"
+msgstr "Standorte"
+
+#: includes/class-post-type.php:136
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Location"
+msgstr "Standort"
+
+#: includes/class-post-type.php:137
+msgid "Add new location"
+msgstr "Neuer Standort"
+
+#: includes/class-post-type.php:138
+msgid "All locations"
+msgstr "Alle Standorte"
+
+#: includes/class-post-type.php:139
+msgid "Edit location"
+msgstr "Standort bearbeiten"
+
+#: includes/class-post-type.php:140
+msgid "Search locations"
+msgstr "Standorte durchsuchen"
+
+#: includes/class-post-type.php:157
+msgid "Nothing created yet."
+msgstr "Noch nichts angelegt."
+
+#. translators: %s: Network name, e.g. LinkedIn.
+#: includes/class-renderer.php:255
+#, php-format
+msgid "%s profile"
+msgstr "%s-Profil"
+
+#. translators: 1: Network name, 2: Person name.
+#: includes/class-renderer.php:258
+#, php-format
+msgid "%1$s profile of %2$s"
+msgstr "%1$s-Profil von %2$s"
+
+#: includes/class-renderer.php:268
+msgid "Save contact (vCard)"
+msgstr "Kontakt speichern (vCard)"
+
+#. translators: %s: Person name.
+#: includes/class-renderer.php:271
+#, php-format
+msgid "Save contact of %s (vCard)"
+msgstr "Kontakt von %s speichern (vCard)"
+
+#: includes/class-renderer.php:279
+msgid "Profile"
+msgstr "Profil"
+
+#: includes/class-renderer.php:305
+msgid "No staff members found. Add staff members under “Team” or change the block filters."
+msgstr "Keine Mitarbeiter gefunden. Lege unter „Team“ Mitarbeiter an oder ändere die Filter des Blocks."
+
+#: includes/class-renderer.php:317
+msgid "Search team"
+msgstr "Team durchsuchen"
+
+#: includes/class-renderer.php:319
+msgid "Name, position or department …"
+msgstr "Name, Position oder Abteilung …"
+
+#: includes/class-renderer.php:349
+msgid "Others"
+msgstr "Weitere"
+
+#: includes/class-renderer.php:357
+msgid "No matching staff members found."
+msgstr "Keine passenden Mitarbeiter gefunden."
+
+#: includes/class-renderer.php:414
+msgid "Filter by department"
+msgstr "Nach Abteilung filtern"
+
+#: includes/class-renderer.php:415
+msgid "All"
+msgstr "Alle"
+
+#: includes/class-renderer.php:437
+msgid "Please select a staff member in the block."
+msgstr "Bitte im Block einen Mitarbeiter auswählen."
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Card"
+msgstr "Karte"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Minimal"
+msgstr "Minimal"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Side by side"
+msgstr "Nebeneinander"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Overlay"
+msgstr "Overlay"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Compact list"
+msgstr "Kompakte Liste"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Portrait"
+msgstr "Hochkant"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Square"
+msgstr "Quadratisch"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Landscape"
+msgstr "Querformat"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Round"
+msgstr "Rund"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "No photo"
+msgstr "Kein Foto"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Design"
+msgstr "Design"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Layout"
+msgstr "Layout"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Photo format"
+msgstr "Foto-Format"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "The photo focus is set per staff member under “Display”."
+msgstr "Der Bildausschnitt wird je Mitarbeiter unter „Anzeige“ festgelegt."
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "LinkedIn / XING"
+msgstr "LinkedIn / XING"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Link to profile page"
+msgstr "Link zur Profilseite"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Displayed details"
+msgstr "Angezeigte Angaben"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Links, icons, filters"
+msgstr "Links, Symbole, Filter"
+
+#: build/team-list/index.js:1
+#: build/team-member/index.js:1
+msgid "Manage staff members ↗"
+msgstr "Mitarbeiter verwalten ↗"
+
+#: build/team-list/index.js:1
+msgid "None created yet."
+msgstr "Noch keine angelegt."
+
+#: build/team-list/index.js:1
+msgid "Columns"
+msgstr "Spalten"
+
+#: build/team-list/index.js:1
+msgid "Fewer columns are used automatically on narrow screens."
+msgstr "Auf schmalen Bildschirmen werden es automatisch weniger."
+
+#: build/team-list/index.js:1
+msgid "Selection & sorting"
+msgstr "Auswahl & Sortierung"
+
+#: build/team-list/index.js:1
+msgid "Nothing selected = all departments."
+msgstr "Nichts gewählt = alle Abteilungen."
+
+#: build/team-list/index.js:1
+msgid "Nothing selected = all locations."
+msgstr "Nichts gewählt = alle Standorte."
+
+#: build/team-list/index.js:1
+msgid "Sorting"
+msgstr "Sortierung"
+
+#: build/team-list/index.js:1
+msgid "Custom order (Team → Order)"
+msgstr "Eigene Reihenfolge (Team → Reihenfolge)"
+
+#: build/team-list/index.js:1
+msgid "Last name A–Z"
+msgstr "Nachname A–Z"
+
+#: build/team-list/index.js:1
+msgid "First name A–Z"
+msgstr "Vorname A–Z"
+
+#: build/team-list/index.js:1
+msgid "Maximum number (0 = all)"
+msgstr "Höchstens anzeigen (0 = alle)"
+
+#: build/team-list/index.js:1
+msgid "Filter & grouping"
+msgstr "Filter & Gruppierung"
+
+#: build/team-list/index.js:1
+msgid "Department filter buttons"
+msgstr "Filter-Schaltflächen nach Abteilung"
+
+#: build/team-list/index.js:1
+msgid "Show search field"
+msgstr "Suchfeld anzeigen"
+
+#: build/team-list/index.js:1
+msgid "Group by department (with headings)"
+msgstr "Nach Abteilung gruppieren (mit Überschriften)"
+
+#: build/team-list/index.js:1
+msgid "Group heading level"
+msgstr "Überschrift der Gruppen"
+
+#: build/team-member/index.js:1
+msgid "Type to search."
+msgstr "Tippen zum Suchen."
+
+#: build/team-member/index.js:1
+msgid "No staff members created yet."
+msgstr "Noch keine Mitarbeiter angelegt."
+
+#: build/team-member/index.js:1
+msgid "Small heading (optional)"
+msgstr "Kleine Überschrift (optional)"
+
+#: build/team-member/index.js:1
+msgid "e.g. Your contact person"
+msgstr "z. B. Ihr Ansprechpartner"
+
+#: build/team-member/index.js:1
+msgid "Choose who should be shown here."
+msgstr "Wähle, wer hier angezeigt werden soll."
+
+#: build/team-list/block.json
+msgctxt "block title"
+msgid "Team Overview"
+msgstr "Team-Übersicht"
+
+#: build/team-list/block.json
+msgctxt "block description"
+msgid "Shows all or selected staff members as a grid, optionally filtered by department and location."
+msgstr "Zeigt alle oder ausgewählte Mitarbeiter als Raster, optional gefiltert nach Abteilung und Standort."
+
+#: build/team-list/block.json
+#: build/team-member/block.json
+msgctxt "block keyword"
+msgid "team"
+msgstr "team"
+
+#: build/team-list/block.json
+#: build/team-member/block.json
+msgctxt "block keyword"
+msgid "staff"
+msgstr "mitarbeiter"
+
+#: build/team-list/block.json
+msgctxt "block keyword"
+msgid "employees"
+msgstr "angestellte"
+
+#: build/team-list/block.json
+msgctxt "block keyword"
+msgid "department"
+msgstr "abteilung"
+
+#: build/team-list/block.json
+msgctxt "block keyword"
+msgid "mitarbeiter"
+msgstr "mitarbeiter"
+
+#: build/team-list/block.json
+msgctxt "block keyword"
+msgid "abteilung"
+msgstr "abteilung"
+
+#: build/team-member/block.json
+msgctxt "block title"
+msgid "Staff Member"
+msgstr "Mitarbeiter"
+
+#: build/team-member/block.json
+msgctxt "block description"
+msgid "Shows a single staff member, e.g. as a contact person box."
+msgstr "Zeigt einen einzelnen Mitarbeiter, z. B. als Ansprechpartner-Box."
+
+#: build/team-member/block.json
+msgctxt "block keyword"
+msgid "contact person"
+msgstr "ansprechpartner"
+
+#: build/team-member/block.json
+msgctxt "block keyword"
+msgid "employee"
+msgstr "mitarbeiter"
+
+#: build/team-member/block.json
+msgctxt "block keyword"
+msgid "ansprechpartner"
+msgstr "ansprechpartner"
+
+#: build/team-member/block.json
+msgctxt "block keyword"
+msgid "kontakt"
+msgstr "kontakt"

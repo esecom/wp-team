@@ -36,8 +36,8 @@ class Settings_Page {
 	public static function menu(): void {
 		add_submenu_page(
 			'edit.php?post_type=' . Post_Type::NAME,
-			__( 'Team-Einstellungen', 'esecom-team' ),
-			__( 'Einstellungen', 'esecom-team' ),
+			__( 'Team settings', 'esecom-team' ),
+			__( 'Settings', 'esecom-team' ),
 			'manage_options',
 			self::SLUG,
 			array( self::class, 'render' )
@@ -73,15 +73,15 @@ class Settings_Page {
 			)
 		);
 
-		add_settings_section( 'esecom_team_display', __( 'Darstellung', 'esecom-team' ), '__return_false', self::SLUG );
-		add_settings_section( 'esecom_team_data', __( 'Daten', 'esecom-team' ), '__return_false', self::SLUG );
+		add_settings_section( 'esecom_team_display', __( 'Appearance', 'esecom-team' ), '__return_false', self::SLUG );
+		add_settings_section( 'esecom_team_data', __( 'Data', 'esecom-team' ), '__return_false', self::SLUG );
 
 		$fields = array(
-			'accent'        => array( __( 'Akzentfarbe', 'esecom-team' ), 'esecom_team_display', 'color', __( 'Für Links, Symbole und Filter. Kann je Block überschrieben werden.', 'esecom-team' ) ),
-			'profile_pages' => array( __( 'Profilseiten', 'esecom-team' ), 'esecom_team_display', 'checkbox', __( 'Jeder Mitarbeiter bekommt eine eigene Seite, die Blöcke können darauf verlinken.', 'esecom-team' ) ),
-			'slug'          => array( __( 'Adresse der Profilseiten', 'esecom-team' ), 'esecom_team_display', 'slug', '' ),
-			'vcard'         => array( __( 'vCard-Download', 'esecom-team' ), 'esecom_team_display', 'checkbox', __( 'Besucher können Kontakte als .vcf speichern (Symbol in der Karte).', 'esecom-team' ) ),
-			'delete_data'   => array( __( 'Beim Löschen des Plugins', 'esecom-team' ), 'esecom_team_data', 'checkbox', __( 'Alle Mitarbeiter, Abteilungen, Standorte und Einstellungen entfernen. Fotos in der Mediathek bleiben erhalten.', 'esecom-team' ) ),
+			'accent'        => array( __( 'Accent color', 'esecom-team' ), 'esecom_team_display', 'color', __( 'Used for links, icons and filters. Can be overridden per block.', 'esecom-team' ) ),
+			'profile_pages' => array( __( 'Profile pages', 'esecom-team' ), 'esecom_team_display', 'checkbox', __( 'Each staff member gets their own page that the blocks can link to.', 'esecom-team' ) ),
+			'slug'          => array( __( 'Profile page address', 'esecom-team' ), 'esecom_team_display', 'slug', '' ),
+			'vcard'         => array( __( 'vCard download', 'esecom-team' ), 'esecom_team_display', 'checkbox', __( 'Visitors can save contacts as a .vcf file (icon in the card).', 'esecom-team' ) ),
+			'delete_data'   => array( __( 'When deleting the plugin', 'esecom-team' ), 'esecom_team_data', 'checkbox', __( 'Remove all staff members, departments, locations and settings. Photos in the media library are kept.', 'esecom-team' ) ),
 		);
 
 		foreach ( $fields as $key => $field ) {
@@ -152,7 +152,7 @@ class Settings_Page {
 		}
 
 		echo '<div class="wrap">';
-		printf( '<h1>%s</h1>', esc_html__( 'Team-Einstellungen', 'esecom-team' ) );
+		printf( '<h1>%s</h1>', esc_html__( 'Team settings', 'esecom-team' ) );
 		echo '<form method="post" action="options.php">';
 		settings_fields( 'esecom_team' );
 		do_settings_sections( self::SLUG );

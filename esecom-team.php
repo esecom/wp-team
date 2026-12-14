@@ -1,12 +1,12 @@
 <?php
 /**
- * Plugin Name:       [ESeCom] Team
- * Plugin URI:        https://es-ecommerce.de
- * Description:       Mitarbeiter und Team verwalten: eigener Inhaltstyp mit Foto, Position, Abteilung und Kontaktdaten sowie Blöcke für die Team-Übersicht und einzelne Ansprechpartner.
+ * Plugin Name:       ESeCom Team – Staff Directory & Contact Persons
+ * Plugin URI:        https://github.com/esecom/wp-team
+ * Description:       Manage your team as staff members with photo, position, department and contact details, and show them with blocks for team overviews and single contact persons.
  * Version:           1.0.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
- * Author:            Pascal
+ * Author:            ES eCommerce
  * Author URI:        https://es-ecommerce.de
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -14,7 +14,7 @@
  * Domain Path:       /languages
  *
  * Copyright (C) 2026 ES eCommerce – https://es-ecommerce.de
- * Kontakt / Support: support@esecom.de
+ * Contact / support: support@esecom.de
  *
  * @package ESEcom\Team
  */
@@ -43,8 +43,6 @@ require_once ESECOM_TEAM_DIR . 'admin/class-settings-page.php';
 add_action(
 	'plugins_loaded',
 	static function () {
-		load_plugin_textdomain( 'esecom-team', false, dirname( plugin_basename( ESECOM_TEAM_FILE ) ) . '/languages' );
-
 		\ESEcom\Team\Post_Type::init();
 		\ESEcom\Team\Blocks::init();
 		\ESEcom\Team\Vcard::init();

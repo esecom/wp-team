@@ -48,7 +48,7 @@ function MemberPicker( { value, onChange } ) {
 	return (
 		<ComboboxControl
 			__nextHasNoMarginBottom
-			label={ __( 'Mitarbeiter', 'esecom-team' ) }
+			label={ __( 'Staff member', 'esecom-team' ) }
 			value={ value || null }
 			onChange={ ( id ) => onChange( Number( id ) || 0 ) }
 			options={ members.map( ( m ) => ( {
@@ -59,8 +59,8 @@ function MemberPicker( { value, onChange } ) {
 			} ) ) }
 			help={
 				members.length
-					? __( 'Tippen zum Suchen.', 'esecom-team' )
-					: __( 'Noch keine Mitarbeiter angelegt.', 'esecom-team' )
+					? __( 'Type to search.', 'esecom-team' )
+					: __( 'No staff members created yet.', 'esecom-team' )
 			}
 		/>
 	);
@@ -73,7 +73,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<div { ...blockProps }>
 			<InspectorControls>
-				<PanelBody title={ __( 'Mitarbeiter', 'esecom-team' ) }>
+				<PanelBody title={ __( 'Staff member', 'esecom-team' ) }>
 					<MemberPicker
 						value={ memberId }
 						onChange={ ( id ) => setAttributes( { memberId: id } ) }
@@ -81,12 +81,12 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						__nextHasNoMarginBottom
 						label={ __(
-							'Kleine Überschrift (optional)',
+							'Small heading (optional)',
 							'esecom-team'
 						) }
 						value={ heading }
 						placeholder={ __(
-							'z. B. Ihr Ansprechpartner',
+							'e.g. Your contact person',
 							'esecom-team'
 						) }
 						onChange={ ( value ) =>
@@ -105,10 +105,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					extra={ [
 						{
 							key: 'showBio',
-							label: __(
-								'Ausführliche Beschreibung',
-								'esecom-team'
-							),
+							label: __( 'Detailed description', 'esecom-team' ),
 						},
 					] }
 				/>
@@ -126,9 +123,9 @@ export default function Edit( { attributes, setAttributes } ) {
 			) : (
 				<Placeholder
 					icon="id-alt"
-					label={ __( 'Mitarbeiter', 'esecom-team' ) }
+					label={ __( 'Staff member', 'esecom-team' ) }
 					instructions={ __(
-						'Wähle, wer hier angezeigt werden soll.',
+						'Choose who should be shown here.',
 						'esecom-team'
 					) }
 				>

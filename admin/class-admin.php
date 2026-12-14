@@ -54,7 +54,7 @@ class Admin {
 	public static function columns( array $columns ): array {
 		$new = array(
 			'cb'                   => $columns['cb'],
-			'esecom_team_photo'    => '<span class="screen-reader-text">' . esc_html__( 'Foto', 'esecom-team' ) . '</span>',
+			'esecom_team_photo'    => '<span class="screen-reader-text">' . esc_html__( 'Photo', 'esecom-team' ) . '</span>',
 			'title'                => __( 'Name', 'esecom-team' ),
 			'esecom_team_position' => __( 'Position', 'esecom-team' ),
 		);
@@ -65,7 +65,7 @@ class Admin {
 			}
 		}
 
-		$new['esecom_team_contact'] = __( 'Kontakt', 'esecom-team' );
+		$new['esecom_team_contact'] = __( 'Contact', 'esecom-team' );
 		$new['date']                = $columns['date'];
 
 		return $new;
@@ -92,7 +92,7 @@ class Admin {
 			case 'esecom_team_position':
 				echo esc_html( (string) $member->get( 'position' ) );
 				if ( $member->get( 'hidden' ) ) {
-					printf( '<br><span class="esecom-team-admin-badge">%s</span>', esc_html__( 'in Übersichten ausgeblendet', 'esecom-team' ) );
+					printf( '<br><span class="esecom-team-admin-badge">%s</span>', esc_html__( 'hidden in overviews', 'esecom-team' ) );
 				}
 				break;
 
@@ -197,9 +197,9 @@ class Admin {
 	 * @param array $messages Meldungen.
 	 */
 	public static function messages( array $messages ): array {
-		$saved                          = __( 'Mitarbeiter gespeichert.', 'esecom-team' );
+		$saved                          = __( 'Staff member saved.', 'esecom-team' );
 		$messages[ Post_Type::NAME ]    = array_fill( 1, 10, $saved );
-		$messages[ Post_Type::NAME ][6] = __( 'Mitarbeiter veröffentlicht.', 'esecom-team' );
+		$messages[ Post_Type::NAME ][6] = __( 'Staff member published.', 'esecom-team' );
 
 		return $messages;
 	}

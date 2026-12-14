@@ -37,8 +37,8 @@ class Order_Page {
 	public static function menu(): void {
 		add_submenu_page(
 			'edit.php?post_type=' . Post_Type::NAME,
-			__( 'Reihenfolge', 'esecom-team' ),
-			__( 'Reihenfolge', 'esecom-team' ),
+			__( 'Order', 'esecom-team' ),
+			__( 'Order', 'esecom-team' ),
 			'edit_others_posts',
 			self::SLUG,
 			array( self::class, 'render' )
@@ -63,9 +63,9 @@ class Order_Page {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'action'  => self::ACTION,
 				'nonce'   => wp_create_nonce( self::ACTION ),
-				'saving'  => __( 'Wird gespeichert …', 'esecom-team' ),
-				'saved'   => __( 'Reihenfolge gespeichert.', 'esecom-team' ),
-				'error'   => __( 'Speichern fehlgeschlagen. Bitte Seite neu laden.', 'esecom-team' ),
+				'saving'  => __( 'Saving …', 'esecom-team' ),
+				'saved'   => __( 'Order saved.', 'esecom-team' ),
+				'error'   => __( 'Saving failed. Please reload the page.', 'esecom-team' ),
 			)
 		);
 	}
@@ -77,15 +77,15 @@ class Order_Page {
 		$members = Post_Type::query( array( 'include_hidden' => true ) );
 
 		echo '<div class="wrap esecom-team-order">';
-		printf( '<h1>%s</h1>', esc_html__( 'Reihenfolge der Mitarbeiter', 'esecom-team' ) );
+		printf( '<h1>%s</h1>', esc_html__( 'Staff member order', 'esecom-team' ) );
 		printf(
 			'<p class="description">%s</p>',
-			esc_html__( 'Mitarbeiter mit der Maus an die gewünschte Stelle ziehen. Die Reihenfolge wird sofort gespeichert und gilt für alle Blöcke mit der Sortierung „Eigene Reihenfolge“.', 'esecom-team' )
+			esc_html__( 'Drag staff members to the desired position. The order is saved immediately and applies to all blocks sorted by “Custom order”.', 'esecom-team' )
 		);
 		echo '<p class="esecom-team-order__status" role="status" aria-live="polite"></p>';
 
 		if ( ! $members ) {
-			printf( '<p>%s</p>', esc_html__( 'Noch keine veröffentlichten Mitarbeiter.', 'esecom-team' ) );
+			printf( '<p>%s</p>', esc_html__( 'No published staff members yet.', 'esecom-team' ) );
 			echo '</div>';
 			return;
 		}

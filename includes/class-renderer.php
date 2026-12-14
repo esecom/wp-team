@@ -201,8 +201,8 @@ class Renderer {
 		$items = array();
 
 		foreach ( array(
-			'phone'  => __( 'Telefon', 'esecom-team' ),
-			'mobile' => __( 'Mobil', 'esecom-team' ),
+			'phone'  => __( 'Phone', 'esecom-team' ),
+			'mobile' => __( 'Mobile', 'esecom-team' ),
 		) as $field => $label ) {
 			$number = (string) $member->get( $field );
 			if ( '' !== $number && $o[ 'show' . ucfirst( $field ) ] ) {
@@ -222,7 +222,7 @@ class Renderer {
 			$items[] = sprintf(
 				'<li>%1$s<span class="screen-reader-text">%2$s: </span><a href="mailto:%3$s">%4$s</a></li>',
 				self::icon( 'email' ),
-				esc_html__( 'E-Mail', 'esecom-team' ),
+				esc_html__( 'Email', 'esecom-team' ),
 				antispambot( $email, 1 ),
 				antispambot( $email )
 			);
@@ -251,11 +251,11 @@ class Renderer {
 					$items[] = sprintf(
 						'<a class="esecom-team-card__icon" href="%1$s" target="_blank" rel="noopener" title="%2$s">%3$s<span class="screen-reader-text">%4$s</span></a>',
 						esc_url( $url ),
-						/* translators: %s: Netzwerk, z. B. LinkedIn */
-						esc_attr( sprintf( __( '%s-Profil', 'esecom-team' ), $label ) ),
+						/* translators: %s: Network name, e.g. LinkedIn. */
+						esc_attr( sprintf( __( '%s profile', 'esecom-team' ), $label ) ),
 						self::icon( $field ),
-						/* translators: 1: Netzwerk, 2: Name */
-						esc_html( sprintf( __( '%1$s-Profil von %2$s', 'esecom-team' ), $label, $member->name() ) )
+						/* translators: 1: Network name, 2: Person name. */
+						esc_html( sprintf( __( '%1$s profile of %2$s', 'esecom-team' ), $label, $member->name() ) )
 					);
 				}
 			}
@@ -265,10 +265,10 @@ class Renderer {
 			$items[] = sprintf(
 				'<a class="esecom-team-card__icon" href="%1$s" title="%2$s" download>%3$s<span class="screen-reader-text">%4$s</span></a>',
 				esc_url( Vcard::url( $member ) ),
-				esc_attr__( 'Kontakt speichern (vCard)', 'esecom-team' ),
+				esc_attr__( 'Save contact (vCard)', 'esecom-team' ),
 				self::icon( 'vcard' ),
-				/* translators: %s: Name */
-				esc_html( sprintf( __( 'Kontakt von %s speichern (vCard)', 'esecom-team' ), $member->name() ) )
+				/* translators: %s: Person name. */
+				esc_html( sprintf( __( 'Save contact of %s (vCard)', 'esecom-team' ), $member->name() ) )
 			);
 		}
 
@@ -276,7 +276,7 @@ class Renderer {
 			$items[] = sprintf(
 				'<a class="esecom-team-card__more" href="%1$s">%2$s %3$s</a>',
 				esc_url( $link ),
-				esc_html__( 'Profil', 'esecom-team' ),
+				esc_html__( 'Profile', 'esecom-team' ),
 				self::icon( 'arrow' )
 			);
 		}
@@ -302,7 +302,7 @@ class Renderer {
 		);
 
 		if ( ! $members ) {
-			return self::notice( __( 'Keine Mitarbeiter gefunden. Lege unter „Team“ Mitarbeiter an oder ändere die Filter des Blocks.', 'esecom-team' ) );
+			return self::notice( __( 'No staff members found. Add staff members under “Team” or change the block filters.', 'esecom-team' ) );
 		}
 
 		$html = '';
@@ -314,9 +314,9 @@ class Renderer {
 		if ( ! empty( $attributes['showSearch'] ) ) {
 			$html .= sprintf(
 				'<div class="esecom-team__search"><label><span class="screen-reader-text">%1$s</span>%2$s<input type="search" placeholder="%3$s" data-esecom-team-search></label></div>',
-				esc_html__( 'Team durchsuchen', 'esecom-team' ),
+				esc_html__( 'Search team', 'esecom-team' ),
 				self::icon( 'search' ),
-				esc_attr__( 'Name, Position oder Abteilung …', 'esecom-team' )
+				esc_attr__( 'Name, position or department …', 'esecom-team' )
 			);
 		}
 
@@ -346,7 +346,7 @@ class Renderer {
 				$html .= sprintf(
 					'<section class="esecom-team__group"><%1$s class="esecom-team__group-title">%2$s</%1$s>%3$s</section>',
 					$tag,
-					esc_html__( 'Weitere', 'esecom-team' ),
+					esc_html__( 'Others', 'esecom-team' ),
 					self::grid( $rest, $o, $attributes )
 				);
 			}
@@ -354,7 +354,7 @@ class Renderer {
 			$html .= self::grid( $members, $o, $attributes );
 		}
 
-		$html .= sprintf( '<p class="esecom-team__empty" hidden>%s</p>', esc_html__( 'Keine passenden Mitarbeiter gefunden.', 'esecom-team' ) );
+		$html .= sprintf( '<p class="esecom-team__empty" hidden>%s</p>', esc_html__( 'No matching staff members found.', 'esecom-team' ) );
 
 		return $html;
 	}
@@ -411,8 +411,8 @@ class Renderer {
 	private static function filter_bar( array $terms ): string {
 		$html = sprintf(
 			'<div class="esecom-team__filter" role="group" aria-label="%1$s"><button type="button" class="is-active" aria-pressed="true" data-filter="">%2$s</button>',
-			esc_attr__( 'Nach Abteilung filtern', 'esecom-team' ),
-			esc_html__( 'Alle', 'esecom-team' )
+			esc_attr__( 'Filter by department', 'esecom-team' ),
+			esc_html__( 'All', 'esecom-team' )
 		);
 		foreach ( $terms as $term ) {
 			$html .= sprintf(
@@ -434,7 +434,7 @@ class Renderer {
 		$member = Member::find( (int) ( $attributes['memberId'] ?? 0 ) );
 
 		if ( ! $member ) {
-			return self::notice( __( 'Bitte im Block einen Mitarbeiter auswählen.', 'esecom-team' ) );
+			return self::notice( __( 'Please select a staff member in the block.', 'esecom-team' ) );
 		}
 
 		$o    = self::options( $attributes );

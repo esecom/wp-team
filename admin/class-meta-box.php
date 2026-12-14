@@ -40,7 +40,7 @@ class Meta_Box {
 		remove_meta_box( 'postcustom', Post_Type::NAME, 'normal' );
 		remove_meta_box( 'slugdiv', Post_Type::NAME, 'normal' );
 		remove_meta_box( 'postimagediv', Post_Type::NAME, 'side' );
-		add_meta_box( 'postimagediv', __( 'Foto', 'esecom-team' ), 'post_thumbnail_meta_box', Post_Type::NAME, 'side', 'high' );
+		add_meta_box( 'postimagediv', __( 'Photo', 'esecom-team' ), 'post_thumbnail_meta_box', Post_Type::NAME, 'side', 'high' );
 	}
 
 	/**
@@ -65,7 +65,7 @@ class Meta_Box {
 		}
 		echo '</div>';
 
-		printf( '<h2 class="esecom-team-form__editor-title">%s</h2>', esc_html__( 'Ausführliche Beschreibung', 'esecom-team' ) );
+		printf( '<h2 class="esecom-team-form__editor-title">%s</h2>', esc_html__( 'Detailed description', 'esecom-team' ) );
 	}
 
 	/**
@@ -80,7 +80,7 @@ class Meta_Box {
 
 		printf(
 			'<p class="description esecom-team-form__hint">%s</p>',
-			esc_html__( 'Optional. Erscheint auf der Profilseite und im Mitarbeiter-Block, wenn dort „Ausführliche Beschreibung“ eingeschaltet ist.', 'esecom-team' )
+			esc_html__( 'Optional. Shown on the profile page and in the staff member block when “Detailed description” is enabled there.', 'esecom-team' )
 		);
 	}
 
@@ -195,7 +195,7 @@ class Meta_Box {
 			)
 		);
 
-		$data['post_title'] = $parts ? implode( ' ', $parts ) : __( '(ohne Namen)', 'esecom-team' );
+		$data['post_title'] = $parts ? implode( ' ', $parts ) : __( '(no name)', 'esecom-team' );
 
 		return $data;
 	}

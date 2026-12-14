@@ -44,7 +44,7 @@ function TermChecklist( { taxonomy, value, onChange, help } ) {
 	if ( ! terms.length ) {
 		return (
 			<p className="esecom-team-tiles__help">
-				{ __( 'Noch keine angelegt.', 'esecom-team' ) }
+				{ __( 'None created yet.', 'esecom-team' ) }
 			</p>
 		);
 	}
@@ -95,7 +95,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					{ design !== 'compact' && (
 						<RangeControl
 							__nextHasNoMarginBottom
-							label={ __( 'Spalten', 'esecom-team' ) }
+							label={ __( 'Columns', 'esecom-team' ) }
 							value={ columns }
 							min={ 1 }
 							max={ 6 }
@@ -103,7 +103,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								setAttributes( { columns: value } )
 							}
 							help={ __(
-								'Auf schmalen Bildschirmen werden es automatisch weniger.',
+								'Fewer columns are used automatically on narrow screens.',
 								'esecom-team'
 							) }
 						/>
@@ -111,12 +111,12 @@ export default function Edit( { attributes, setAttributes } ) {
 				</DesignPanel>
 
 				<PanelBody
-					title={ __( 'Auswahl & Sortierung', 'esecom-team' ) }
+					title={ __( 'Selection & sorting', 'esecom-team' ) }
 					initialOpen={ false }
 				>
 					<ManageLink />
 					<p className="esecom-team-tiles__label">
-						{ __( 'Abteilungen', 'esecom-team' ) }
+						{ __( 'Departments', 'esecom-team' ) }
 					</p>
 					<TermChecklist
 						taxonomy="esecom_team_department"
@@ -125,12 +125,12 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { departments: value } )
 						}
 						help={ __(
-							'Nichts gewählt = alle Abteilungen.',
+							'Nothing selected = all departments.',
 							'esecom-team'
 						) }
 					/>
 					<p className="esecom-team-tiles__label">
-						{ __( 'Standorte', 'esecom-team' ) }
+						{ __( 'Locations', 'esecom-team' ) }
 					</p>
 					<TermChecklist
 						taxonomy="esecom_team_location"
@@ -139,29 +139,29 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { locations: value } )
 						}
 						help={ __(
-							'Nichts gewählt = alle Standorte.',
+							'Nothing selected = all locations.',
 							'esecom-team'
 						) }
 					/>
 					<SelectControl
 						__nextHasNoMarginBottom
-						label={ __( 'Sortierung', 'esecom-team' ) }
+						label={ __( 'Sorting', 'esecom-team' ) }
 						value={ orderBy }
 						options={ [
 							{
 								value: 'manual',
 								label: __(
-									'Eigene Reihenfolge (Team → Reihenfolge)',
+									'Custom order (Team → Order)',
 									'esecom-team'
 								),
 							},
 							{
 								value: 'last_name',
-								label: __( 'Nachname A–Z', 'esecom-team' ),
+								label: __( 'Last name A–Z', 'esecom-team' ),
 							},
 							{
 								value: 'first_name',
-								label: __( 'Vorname A–Z', 'esecom-team' ),
+								label: __( 'First name A–Z', 'esecom-team' ),
 							},
 						] }
 						onChange={ ( value ) =>
@@ -171,7 +171,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						label={ __(
-							'Höchstens anzeigen (0 = alle)',
+							'Maximum number (0 = all)',
 							'esecom-team'
 						) }
 						value={ limit }
@@ -184,13 +184,13 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				<PanelBody
-					title={ __( 'Filter & Gruppierung', 'esecom-team' ) }
+					title={ __( 'Filter & grouping', 'esecom-team' ) }
 					initialOpen={ false }
 				>
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __(
-							'Filter-Schaltflächen nach Abteilung',
+							'Department filter buttons',
 							'esecom-team'
 						) }
 						checked={ showFilter }
@@ -200,7 +200,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Suchfeld anzeigen', 'esecom-team' ) }
+						label={ __( 'Show search field', 'esecom-team' ) }
 						checked={ showSearch }
 						onChange={ ( value ) =>
 							setAttributes( { showSearch: value } )
@@ -209,7 +209,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __(
-							'Nach Abteilung gruppieren (mit Überschriften)',
+							'Group by department (with headings)',
 							'esecom-team'
 						) }
 						checked={ groupByDepartment }
@@ -220,10 +220,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					{ groupByDepartment && (
 						<SelectControl
 							__nextHasNoMarginBottom
-							label={ __(
-								'Überschrift der Gruppen',
-								'esecom-team'
-							) }
+							label={ __( 'Group heading level', 'esecom-team' ) }
 							value={ groupHeadingTag }
 							options={ [
 								{ value: 'h2', label: 'H2' },

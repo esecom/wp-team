@@ -1,7 +1,7 @@
 {
 	"name": "esecom-team",
 	"version": "1.0.0",
-	"description": "[ESeCom] Team – Mitarbeiter-Blöcke",
+	"description": "ESeCom Team – Staff Directory & Contact Persons",
 	"author": "ES eCommerce <support@esecom.de>",
 	"license": "GPL-2.0-or-later",
 	"private": true,
@@ -20,7 +20,10 @@
 		"admin",
 		"assets",
 		"build",
-		"languages"
+		"languages",
+		"src",
+		"package.json",
+		"composer.json"
 	],
 	"devDependencies": {
 		"@wordpress/scripts": "^30.0.0"

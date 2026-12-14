@@ -42,6 +42,11 @@ class Blocks {
 
 		register_block_type( ESECOM_TEAM_DIR . 'build/team-list' );
 		register_block_type( ESECOM_TEAM_DIR . 'build/team-member' );
+
+		// Übersetzungen der Editor-Oberfläche (Sprachpakete von WordPress.org haben Vorrang).
+		foreach ( array( 'esecom-team-team-list-editor-script', 'esecom-team-team-member-editor-script' ) as $handle ) {
+			wp_set_script_translations( $handle, 'esecom-team', ESECOM_TEAM_DIR . 'languages' );
+		}
 	}
 
 	/**

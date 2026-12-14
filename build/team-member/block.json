@@ -12,14 +12,16 @@
   "render": "file:./render.php",
   "name": "esecom-team/team-member",
   "version": "1.0.0",
-  "title": "Mitarbeiter",
+  "title": "Staff Member",
   "icon": "id-alt",
-  "description": "Zeigt einen einzelnen Mitarbeiter, z. B. als Ansprechpartner-Box.",
+  "description": "Shows a single staff member, e.g. as a contact person box.",
   "keywords": [
+    "contact person",
+    "staff",
+    "employee",
+    "team",
     "ansprechpartner",
-    "kontakt",
-    "mitarbeiter",
-    "team"
+    "kontakt"
   ],
   "attributes": {
     "memberId": {

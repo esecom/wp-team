@@ -252,19 +252,19 @@ const FORMAT_ICONS = {
 };
 
 export const DESIGNS = [
-	{ value: 'card', label: __( 'Karte', 'esecom-team' ) },
+	{ value: 'card', label: __( 'Card', 'esecom-team' ) },
 	{ value: 'minimal', label: __( 'Minimal', 'esecom-team' ) },
-	{ value: 'horizontal', label: __( 'Nebeneinander', 'esecom-team' ) },
+	{ value: 'horizontal', label: __( 'Side by side', 'esecom-team' ) },
 	{ value: 'overlay', label: __( 'Overlay', 'esecom-team' ) },
-	{ value: 'compact', label: __( 'Kompakte Liste', 'esecom-team' ) },
+	{ value: 'compact', label: __( 'Compact list', 'esecom-team' ) },
 ];
 
 export const FORMATS = [
-	{ value: 'portrait', label: __( 'Hochkant', 'esecom-team' ) },
-	{ value: 'square', label: __( 'Quadratisch', 'esecom-team' ) },
-	{ value: 'landscape', label: __( 'Querformat', 'esecom-team' ) },
-	{ value: 'round', label: __( 'Rund', 'esecom-team' ) },
-	{ value: 'none', label: __( 'Kein Foto', 'esecom-team' ) },
+	{ value: 'portrait', label: __( 'Portrait', 'esecom-team' ) },
+	{ value: 'square', label: __( 'Square', 'esecom-team' ) },
+	{ value: 'landscape', label: __( 'Landscape', 'esecom-team' ) },
+	{ value: 'round', label: __( 'Round', 'esecom-team' ) },
+	{ value: 'none', label: __( 'No photo', 'esecom-team' ) },
 ];
 
 /**
@@ -328,7 +328,7 @@ export function DesignPanel( { attributes, setAttributes, children } ) {
 			/>
 			{ design !== 'compact' && (
 				<TilePicker
-					label={ __( 'Foto-Format', 'esecom-team' ) }
+					label={ __( 'Photo format', 'esecom-team' ) }
 					options={
 						design === 'overlay'
 							? FORMATS.filter(
@@ -345,7 +345,7 @@ export function DesignPanel( { attributes, setAttributes, children } ) {
 						setAttributes( { imageFormat: value } )
 					}
 					help={ __(
-						'Der Bildausschnitt wird je Mitarbeiter unter „Anzeige“ festgelegt.',
+						'The photo focus is set per staff member under “Display”.',
 						'esecom-team'
 					) }
 				/>
@@ -366,22 +366,22 @@ export function DesignPanel( { attributes, setAttributes, children } ) {
 export function FieldsPanel( { attributes, setAttributes, extra = [] } ) {
 	const toggles = [
 		{ key: 'showPosition', label: __( 'Position', 'esecom-team' ) },
-		{ key: 'showDepartment', label: __( 'Abteilung', 'esecom-team' ) },
-		{ key: 'showLocation', label: __( 'Standort', 'esecom-team' ) },
+		{ key: 'showDepartment', label: __( 'Department', 'esecom-team' ) },
+		{ key: 'showLocation', label: __( 'Location', 'esecom-team' ) },
 		{
 			key: 'showResponsibilities',
-			label: __( 'Zuständigkeiten / Kurzinfo', 'esecom-team' ),
+			label: __( 'Responsibilities / short info', 'esecom-team' ),
 		},
-		{ key: 'showLanguages', label: __( 'Sprachen', 'esecom-team' ) },
-		{ key: 'showPhone', label: __( 'Telefon', 'esecom-team' ) },
-		{ key: 'showMobile', label: __( 'Mobil', 'esecom-team' ) },
-		{ key: 'showEmail', label: __( 'E-Mail', 'esecom-team' ) },
+		{ key: 'showLanguages', label: __( 'Languages', 'esecom-team' ) },
+		{ key: 'showPhone', label: __( 'Phone', 'esecom-team' ) },
+		{ key: 'showMobile', label: __( 'Mobile', 'esecom-team' ) },
+		{ key: 'showEmail', label: __( 'Email', 'esecom-team' ) },
 		{ key: 'showSocial', label: __( 'LinkedIn / XING', 'esecom-team' ) },
 		...( settings.vcard
 			? [
 					{
 						key: 'showVcard',
-						label: __( 'vCard-Download', 'esecom-team' ),
+						label: __( 'vCard download', 'esecom-team' ),
 					},
 			  ]
 			: [] ),
@@ -389,7 +389,7 @@ export function FieldsPanel( { attributes, setAttributes, extra = [] } ) {
 			? [
 					{
 						key: 'showProfileLink',
-						label: __( 'Link zur Profilseite', 'esecom-team' ),
+						label: __( 'Link to profile page', 'esecom-team' ),
 					},
 			  ]
 			: [] ),
@@ -398,7 +398,7 @@ export function FieldsPanel( { attributes, setAttributes, extra = [] } ) {
 
 	return (
 		<PanelBody
-			title={ __( 'Angezeigte Angaben', 'esecom-team' ) }
+			title={ __( 'Displayed details', 'esecom-team' ) }
 			initialOpen={ false }
 		>
 			{ toggles.map( ( toggle ) => (
@@ -426,14 +426,14 @@ export function FieldsPanel( { attributes, setAttributes, extra = [] } ) {
 export function AccentPanel( { attributes, setAttributes } ) {
 	return (
 		<PanelColorSettings
-			title={ __( 'Akzentfarbe', 'esecom-team' ) }
+			title={ __( 'Accent color', 'esecom-team' ) }
 			initialOpen={ false }
 			colorSettings={ [
 				{
 					value: attributes.accentColor || undefined,
 					onChange: ( value ) =>
 						setAttributes( { accentColor: value || '' } ),
-					label: __( 'Links, Symbole, Filter', 'esecom-team' ),
+					label: __( 'Links, icons, filters', 'esecom-team' ),
 				},
 			] }
 		/>
@@ -447,7 +447,7 @@ export function ManageLink() {
 	return settings.adminUrl ? (
 		<p className="esecom-team-manage">
 			<a href={ settings.adminUrl } target="_blank" rel="noreferrer">
-				{ __( 'Mitarbeiter verwalten ↗', 'esecom-team' ) }
+				{ __( 'Manage staff members ↗', 'esecom-team' ) }
 			</a>
 		</p>
 	) : null;
