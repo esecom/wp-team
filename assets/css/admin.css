@@ -1,0 +1,170 @@
+/* [ESeCom] Team – Backend */
+
+/* Pflegemaske */
+.esecom-team-form {
+	margin: 0 0 24px;
+}
+
+.esecom-team-form__group {
+	margin: 0 0 16px;
+	padding: 16px 20px 20px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.esecom-team-form__group legend {
+	padding: 0 6px;
+	margin-left: -6px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.esecom-team-form__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 14px 16px;
+}
+
+.esecom-team-form__field--quarter {
+	grid-column: span 1;
+}
+
+.esecom-team-form__field--half {
+	grid-column: span 2;
+}
+
+.esecom-team-form__field--full {
+	grid-column: 1 / -1;
+}
+
+@media (max-width: 782px) {
+	.esecom-team-form__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.esecom-team-form__field--half {
+		grid-column: 1 / -1;
+	}
+}
+
+.esecom-team-form__field label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 500;
+}
+
+.esecom-team-form__field input[type="text"],
+.esecom-team-form__field input[type="email"],
+.esecom-team-form__field input[type="tel"],
+.esecom-team-form__field input[type="url"],
+.esecom-team-form__field select,
+.esecom-team-form__field textarea {
+	width: 100%;
+	max-width: none;
+}
+
+.esecom-team-form__field .required {
+	color: #d63638;
+}
+
+.esecom-team-form__field .description {
+	margin-top: 4px;
+}
+
+.esecom-team-form__check {
+	display: flex !important;
+	gap: 6px;
+	align-items: center;
+	margin-top: 26px;
+}
+
+.esecom-team-form__editor-title {
+	margin: 8px 0 8px !important;
+	padding: 0 !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+
+/* Liste */
+.column-esecom_team_photo {
+	width: 56px;
+}
+
+.esecom-team-admin-photo {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.esecom-team-admin-photo--empty {
+	background: #dcdcde;
+	color: #50575e;
+	font-weight: 600;
+}
+
+.esecom-team-admin-badge {
+	display: inline-block;
+	margin-top: 4px;
+	padding: 1px 6px;
+	border-radius: 3px;
+	background: #f0f0f1;
+	color: #646970;
+	font-size: 12px;
+}
+
+/* Reihenfolge */
+.esecom-team-order__list {
+	max-width: 720px;
+	margin-top: 16px;
+}
+
+.esecom-team-order__list li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 6px;
+	padding: 8px 12px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+	cursor: grab;
+}
+
+.esecom-team-order__list li .esecom-team-admin-photo {
+	width: 40px;
+	height: 40px;
+}
+
+.esecom-team-order__list .dashicons {
+	color: #8c8f94;
+}
+
+.esecom-team-order__name {
+	font-weight: 600;
+}
+
+.esecom-team-order__meta {
+	color: #646970;
+}
+
+.esecom-team-order__placeholder {
+	height: 56px;
+	margin: 0 0 6px;
+	border: 2px dashed #72aee6;
+	border-radius: 4px;
+	background: #f0f6fc;
+}
+
+.esecom-team-order__status {
+	min-height: 1.5em;
+	color: #00a32a;
+}
+
+.esecom-team-order__status.is-error {
+	color: #d63638;
+}

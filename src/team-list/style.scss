@@ -1,0 +1,70 @@
+/* Filter und Suche der Team-Übersicht (Karten-Styles liegen im gemeinsamen Stylesheet assets/css/team.css). */
+.esecom-team__filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-bottom: 1.5rem;
+
+	button {
+		padding: 0.45em 1em;
+		border: 1px solid var(--esecom-team-accent);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--esecom-team-accent);
+		font: inherit;
+		font-size: 0.9em;
+		cursor: pointer;
+		transition: background-color 0.15s, color 0.15s;
+
+		&:hover,
+		&:focus-visible,
+		&.is-active {
+			background: var(--esecom-team-accent);
+			color: #fff;
+		}
+	}
+}
+
+.esecom-team__search {
+	margin-bottom: 1.5rem;
+
+	label {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		max-width: 26rem;
+		padding: 0.5em 0.9em;
+		border: 1px solid rgba(0, 0, 0, 0.2);
+		border-radius: 999px;
+		background: #fff;
+		color: #555;
+
+		&:focus-within {
+			border-color: var(--esecom-team-accent);
+			box-shadow: 0 0 0 1px var(--esecom-team-accent);
+		}
+	}
+
+	input {
+		flex: 1;
+		min-width: 0;
+		border: 0;
+		background: transparent;
+		font: inherit;
+		color: #111;
+		outline: none;
+	}
+}
+
+.esecom-team__group + .esecom-team__group {
+	margin-top: 2.5rem;
+}
+
+.esecom-team__group-title {
+	margin: 0 0 1rem;
+}
+
+.esecom-team__empty {
+	padding: 1rem 0;
+	opacity: 0.7;
+}

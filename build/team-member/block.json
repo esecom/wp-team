@@ -1,0 +1,116 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "category": "esecom",
+  "textdomain": "esecom-team",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": [
+    "esecom-team",
+    "file:./style-index.css"
+  ],
+  "render": "file:./render.php",
+  "name": "esecom-team/team-member",
+  "version": "1.0.0",
+  "title": "Mitarbeiter",
+  "icon": "id-alt",
+  "description": "Zeigt einen einzelnen Mitarbeiter, z. B. als Ansprechpartner-Box.",
+  "keywords": [
+    "ansprechpartner",
+    "kontakt",
+    "mitarbeiter",
+    "team"
+  ],
+  "attributes": {
+    "memberId": {
+      "type": "number",
+      "default": 0
+    },
+    "heading": {
+      "type": "string",
+      "default": ""
+    },
+    "showBio": {
+      "type": "boolean",
+      "default": false
+    },
+    "design": {
+      "type": "string",
+      "default": "horizontal"
+    },
+    "imageFormat": {
+      "type": "string",
+      "default": "square"
+    },
+    "showPosition": {
+      "type": "boolean",
+      "default": true
+    },
+    "showDepartment": {
+      "type": "boolean",
+      "default": true
+    },
+    "showLocation": {
+      "type": "boolean",
+      "default": false
+    },
+    "showResponsibilities": {
+      "type": "boolean",
+      "default": true
+    },
+    "showLanguages": {
+      "type": "boolean",
+      "default": false
+    },
+    "showPhone": {
+      "type": "boolean",
+      "default": true
+    },
+    "showMobile": {
+      "type": "boolean",
+      "default": true
+    },
+    "showEmail": {
+      "type": "boolean",
+      "default": true
+    },
+    "showSocial": {
+      "type": "boolean",
+      "default": true
+    },
+    "showVcard": {
+      "type": "boolean",
+      "default": false
+    },
+    "showProfileLink": {
+      "type": "boolean",
+      "default": false
+    },
+    "accentColor": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full",
+      "left",
+      "right",
+      "center"
+    ],
+    "color": {
+      "background": true,
+      "text": true,
+      "link": false
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true
+    }
+  }
+}

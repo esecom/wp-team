@@ -1,0 +1,256 @@
+import { __ } from '@wordpress/i18n';
+import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
+import {
+	PanelBody,
+	RangeControl,
+	SelectControl,
+	ToggleControl,
+	CheckboxControl,
+	Spinner,
+} from '@wordpress/components';
+import { useSelect } from '@wordpress/data';
+import { store as coreStore } from '@wordpress/core-data';
+import ServerSideRender from '@wordpress/server-side-render';
+import {
+	DesignPanel,
+	FieldsPanel,
+	AccentPanel,
+	ManageLink,
+} from '../shared/controls';
+
+/**
+ * Mehrfachauswahl von Begriffen (Abteilungen, Standorte) als Checkboxen.
+ *
+ * @param {Object}   props
+ * @param {string}   props.taxonomy Taxonomie.
+ * @param {number[]} props.value    Gewählte IDs.
+ * @param {Function} props.onChange Änderung.
+ * @param {string}   props.help     Hinweis.
+ */
+function TermChecklist( { taxonomy, value, onChange, help } ) {
+	const terms = useSelect(
+		( select ) =>
+			select( coreStore ).getEntityRecords( 'taxonomy', taxonomy, {
+				per_page: -1,
+				orderby: 'name',
+				context: 'view',
+			} ),
+		[ taxonomy ]
+	);
+
+	if ( ! terms ) {
+		return <Spinner />;
+	}
+	if ( ! terms.length ) {
+		return (
+			<p className="esecom-team-tiles__help">
+				{ __( 'Noch keine angelegt.', 'esecom-team' ) }
+			</p>
+		);
+	}
+
+	return (
+		<div className="esecom-team-checklist">
+			{ terms.map( ( term ) => (
+				<CheckboxControl
+					key={ term.id }
+					__nextHasNoMarginBottom
+					label={ `${ term.name } (${ term.count })` }
+					checked={ value.includes( term.id ) }
+					onChange={ ( checked ) =>
+						onChange(
+							checked
+								? [ ...value, term.id ]
+								: value.filter( ( id ) => id !== term.id )
+						)
+					}
+				/>
+			) ) }
+			{ help && <p className="esecom-team-tiles__help">{ help }</p> }
+		</div>
+	);
+}
+
+export default function Edit( { attributes, setAttributes } ) {
+	const {
+		departments,
+		locations,
+		orderBy,
+		limit,
+		columns,
+		showFilter,
+		showSearch,
+		groupByDepartment,
+		groupHeadingTag,
+		design,
+	} = attributes;
+
+	return (
+		<div { ...useBlockProps() }>
+			<InspectorControls>
+				<DesignPanel
+					attributes={ attributes }
+					setAttributes={ setAttributes }
+				>
+					{ design !== 'compact' && (
+						<RangeControl
+							__nextHasNoMarginBottom
+							label={ __( 'Spalten', 'esecom-team' ) }
+							value={ columns }
+							min={ 1 }
+							max={ 6 }
+							onChange={ ( value ) =>
+								setAttributes( { columns: value } )
+							}
+							help={ __(
+								'Auf schmalen Bildschirmen werden es automatisch weniger.',
+								'esecom-team'
+							) }
+						/>
+					) }
+				</DesignPanel>
+
+				<PanelBody
+					title={ __( 'Auswahl & Sortierung', 'esecom-team' ) }
+					initialOpen={ false }
+				>
+					<ManageLink />
+					<p className="esecom-team-tiles__label">
+						{ __( 'Abteilungen', 'esecom-team' ) }
+					</p>
+					<TermChecklist
+						taxonomy="esecom_team_department"
+						value={ departments }
+						onChange={ ( value ) =>
+							setAttributes( { departments: value } )
+						}
+						help={ __(
+							'Nichts gewählt = alle Abteilungen.',
+							'esecom-team'
+						) }
+					/>
+					<p className="esecom-team-tiles__label">
+						{ __( 'Standorte', 'esecom-team' ) }
+					</p>
+					<TermChecklist
+						taxonomy="esecom_team_location"
+						value={ locations }
+						onChange={ ( value ) =>
+							setAttributes( { locations: value } )
+						}
+						help={ __(
+							'Nichts gewählt = alle Standorte.',
+							'esecom-team'
+						) }
+					/>
+					<SelectControl
+						__nextHasNoMarginBottom
+						label={ __( 'Sortierung', 'esecom-team' ) }
+						value={ orderBy }
+						options={ [
+							{
+								value: 'manual',
+								label: __(
+									'Eigene Reihenfolge (Team → Reihenfolge)',
+									'esecom-team'
+								),
+							},
+							{
+								value: 'last_name',
+								label: __( 'Nachname A–Z', 'esecom-team' ),
+							},
+							{
+								value: 'first_name',
+								label: __( 'Vorname A–Z', 'esecom-team' ),
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { orderBy: value } )
+						}
+					/>
+					<RangeControl
+						__nextHasNoMarginBottom
+						label={ __(
+							'Höchstens anzeigen (0 = alle)',
+							'esecom-team'
+						) }
+						value={ limit }
+						min={ 0 }
+						max={ 50 }
+						onChange={ ( value ) =>
+							setAttributes( { limit: value || 0 } )
+						}
+					/>
+				</PanelBody>
+
+				<PanelBody
+					title={ __( 'Filter & Gruppierung', 'esecom-team' ) }
+					initialOpen={ false }
+				>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __(
+							'Filter-Schaltflächen nach Abteilung',
+							'esecom-team'
+						) }
+						checked={ showFilter }
+						onChange={ ( value ) =>
+							setAttributes( { showFilter: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Suchfeld anzeigen', 'esecom-team' ) }
+						checked={ showSearch }
+						onChange={ ( value ) =>
+							setAttributes( { showSearch: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __(
+							'Nach Abteilung gruppieren (mit Überschriften)',
+							'esecom-team'
+						) }
+						checked={ groupByDepartment }
+						onChange={ ( value ) =>
+							setAttributes( { groupByDepartment: value } )
+						}
+					/>
+					{ groupByDepartment && (
+						<SelectControl
+							__nextHasNoMarginBottom
+							label={ __(
+								'Überschrift der Gruppen',
+								'esecom-team'
+							) }
+							value={ groupHeadingTag }
+							options={ [
+								{ value: 'h2', label: 'H2' },
+								{ value: 'h3', label: 'H3' },
+								{ value: 'h4', label: 'H4' },
+							] }
+							onChange={ ( value ) =>
+								setAttributes( { groupHeadingTag: value } )
+							}
+						/>
+					) }
+				</PanelBody>
+
+				<FieldsPanel
+					attributes={ attributes }
+					setAttributes={ setAttributes }
+				/>
+				<AccentPanel
+					attributes={ attributes }
+					setAttributes={ setAttributes }
+				/>
+			</InspectorControls>
+
+			<ServerSideRender
+				block="esecom-team/team-list"
+				attributes={ attributes }
+			/>
+		</div>
+	);
+}

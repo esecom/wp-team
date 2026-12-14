@@ -1,0 +1,144 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "category": "esecom",
+  "textdomain": "esecom-team",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": [
+    "esecom-team",
+    "file:./style-index.css"
+  ],
+  "render": "file:./render.php",
+  "name": "esecom-team/team-list",
+  "version": "1.0.0",
+  "title": "Team-Übersicht",
+  "icon": "groups",
+  "description": "Zeigt alle oder ausgewählte Mitarbeiter als Raster, optional gefiltert nach Abteilung und Standort.",
+  "keywords": [
+    "team",
+    "mitarbeiter",
+    "abteilung",
+    "ansprechpartner"
+  ],
+  "attributes": {
+    "departments": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "number"
+      }
+    },
+    "locations": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "number"
+      }
+    },
+    "orderBy": {
+      "type": "string",
+      "default": "manual"
+    },
+    "limit": {
+      "type": "number",
+      "default": 0
+    },
+    "columns": {
+      "type": "number",
+      "default": 3
+    },
+    "showFilter": {
+      "type": "boolean",
+      "default": false
+    },
+    "showSearch": {
+      "type": "boolean",
+      "default": false
+    },
+    "groupByDepartment": {
+      "type": "boolean",
+      "default": false
+    },
+    "groupHeadingTag": {
+      "type": "string",
+      "default": "h2"
+    },
+    "design": {
+      "type": "string",
+      "default": "card"
+    },
+    "imageFormat": {
+      "type": "string",
+      "default": "portrait"
+    },
+    "showPosition": {
+      "type": "boolean",
+      "default": true
+    },
+    "showDepartment": {
+      "type": "boolean",
+      "default": true
+    },
+    "showLocation": {
+      "type": "boolean",
+      "default": false
+    },
+    "showResponsibilities": {
+      "type": "boolean",
+      "default": true
+    },
+    "showLanguages": {
+      "type": "boolean",
+      "default": false
+    },
+    "showPhone": {
+      "type": "boolean",
+      "default": true
+    },
+    "showMobile": {
+      "type": "boolean",
+      "default": true
+    },
+    "showEmail": {
+      "type": "boolean",
+      "default": true
+    },
+    "showSocial": {
+      "type": "boolean",
+      "default": true
+    },
+    "showVcard": {
+      "type": "boolean",
+      "default": false
+    },
+    "showProfileLink": {
+      "type": "boolean",
+      "default": false
+    },
+    "accentColor": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "color": {
+      "background": true,
+      "text": true,
+      "link": false
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true
+    }
+  },
+  "viewScript": "file:./view.js"
+}

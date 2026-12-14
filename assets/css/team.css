@@ -1,0 +1,570 @@
+/**
+ * [ESeCom] Team – gemeinsame Styles für alle Team-Blöcke und die Profilseite.
+ *
+ * Aufbau: .esecom-team (Container mit Design- und Bildformat-Klassen)
+ *         .esecom-team-card (eine Person) mit __media, __body, __name, __position, __meta,
+ *         __text, __contact, __actions.
+ */
+
+.esecom-team {
+	--esecom-team-radius: 12px;
+	--esecom-team-gap: clamp(1rem, 3vw, 2rem);
+	--esecom-team-muted: color-mix(in srgb, currentColor 62%, transparent);
+	--esecom-team-soft: color-mix(in srgb, var(--esecom-team-accent, #1d4ed8) 10%, #fff);
+}
+
+.esecom-team .screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	white-space: nowrap;
+}
+
+.esecom-team [hidden] {
+	display: none !important;
+}
+
+/* Raster */
+.esecom-team__grid {
+	display: grid;
+	grid-template-columns: repeat(var(--esecom-team-columns, 3), minmax(0, 1fr));
+	gap: var(--esecom-team-gap);
+}
+
+@media (max-width: 900px) {
+	.esecom-team__grid {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+	}
+
+	.esecom-team--design-horizontal .esecom-team__grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Karte – Grundlage */
+.esecom-team-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	container-type: inline-size;
+}
+
+.esecom-team-card__media {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 3 / 4;
+	background: var(--esecom-team-soft);
+}
+
+.esecom-team--image-square .esecom-team-card__media,
+.esecom-team--image-round .esecom-team-card__media {
+	aspect-ratio: 1;
+}
+
+.esecom-team--image-landscape .esecom-team-card__media {
+	aspect-ratio: 4 / 3;
+}
+
+.esecom-team--image-round .esecom-team-card__media {
+	width: min(70%, 220px);
+	margin-inline: auto;
+	border-radius: 50%;
+}
+
+.esecom-team-card__media a {
+	display: block;
+	height: 100%;
+	text-decoration: none;
+}
+
+.esecom-team-card__image {
+	display: block;
+	width: 100%;
+	height: 100% !important;
+	max-width: none;
+	object-fit: cover;
+	transition: transform 0.4s ease;
+}
+
+.esecom-team-card__placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	color: var(--esecom-team-accent);
+	font-size: clamp(1.5rem, 12cqi, 3.5rem);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.esecom-team-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.35rem;
+	min-width: 0;
+}
+
+.esecom-team-card__name {
+	margin: 0;
+	font-size: 1.15em;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.esecom-team-card__name a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.esecom-team-card__name a:hover {
+	color: var(--esecom-team-accent);
+}
+
+.esecom-team-card__position {
+	margin: 0;
+	color: var(--esecom-team-accent);
+	font-weight: 500;
+	line-height: 1.35;
+}
+
+.esecom-team-card__meta,
+.esecom-team-card__languages {
+	margin: 0;
+	color: var(--esecom-team-muted);
+	font-size: 0.85em;
+}
+
+.esecom-team-card__languages {
+	display: flex;
+	align-items: center;
+	gap: 0.4em;
+}
+
+.esecom-team-card__text {
+	margin: 0.25rem 0 0;
+	color: var(--esecom-team-muted);
+	font-size: 0.92em;
+	line-height: 1.5;
+}
+
+.esecom-team-card__bio {
+	margin-top: 0.5rem;
+	font-size: 0.95em;
+	line-height: 1.6;
+}
+
+.esecom-team-card__bio > :first-child {
+	margin-top: 0;
+}
+
+.esecom-team-card__contact {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	margin: 0.6rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.92em;
+}
+
+.esecom-team-card__contact li {
+	display: flex;
+	align-items: center;
+	gap: 0.55em;
+	min-width: 0;
+	margin: 0;
+}
+
+.esecom-team-card__contact a {
+	overflow: hidden;
+	color: inherit;
+	text-decoration: none;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.esecom-team-card__contact a:hover,
+.esecom-team-card__contact a:focus-visible {
+	color: var(--esecom-team-accent);
+	text-decoration: underline;
+}
+
+.esecom-team-icon {
+	flex: none;
+	color: var(--esecom-team-accent);
+}
+
+.esecom-team-card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: auto;
+	padding-top: 0.8rem;
+}
+
+.esecom-team-card__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.1rem;
+	height: 2.1rem;
+	border: 1px solid color-mix(in srgb, var(--esecom-team-accent) 35%, transparent);
+	border-radius: 50%;
+	color: var(--esecom-team-accent);
+	transition: background-color 0.15s, color 0.15s;
+}
+
+.esecom-team-card__icon:hover,
+.esecom-team-card__icon:focus-visible {
+	background: var(--esecom-team-accent);
+	color: #fff;
+}
+
+.esecom-team-card__icon:hover .esecom-team-icon,
+.esecom-team-card__icon:focus-visible .esecom-team-icon {
+	color: #fff;
+}
+
+.esecom-team-card__more {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	margin-left: auto;
+	color: var(--esecom-team-accent);
+	font-size: 0.9em;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.esecom-team-card__more:hover .esecom-team-icon {
+	transform: translateX(3px);
+}
+
+.esecom-team-card__more .esecom-team-icon {
+	transition: transform 0.15s;
+}
+
+/* Design: Karte */
+.esecom-team--design-card .esecom-team-card {
+	overflow: hidden;
+	border-radius: var(--esecom-team-radius);
+	background: #fff;
+	color: #1f2328;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.08);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.esecom-team--design-card .esecom-team-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06), 0 16px 32px rgba(15, 23, 42, 0.12);
+}
+
+.esecom-team--design-card .esecom-team-card:hover .esecom-team-card__image {
+	transform: scale(1.03);
+}
+
+.esecom-team--design-card .esecom-team-card__body {
+	padding: 1.2rem 1.3rem 1.3rem;
+}
+
+.esecom-team--design-card.esecom-team--image-round .esecom-team-card__media {
+	margin-top: 1.5rem;
+}
+
+.esecom-team--design-card.esecom-team--image-round .esecom-team-card__body {
+	text-align: center;
+}
+
+.esecom-team--design-card.esecom-team--image-round .esecom-team-card__contact li,
+.esecom-team--design-card.esecom-team--image-round .esecom-team-card__actions {
+	justify-content: center;
+}
+
+/* Design: Minimal */
+.esecom-team--design-minimal .esecom-team-card {
+	text-align: center;
+}
+
+.esecom-team--design-minimal .esecom-team-card__media {
+	margin-bottom: 1rem;
+	border-radius: var(--esecom-team-radius);
+}
+
+.esecom-team--design-minimal.esecom-team--image-round .esecom-team-card__media {
+	border-radius: 50%;
+	box-shadow: 0 0 0 4px #fff, 0 0 0 6px color-mix(in srgb, var(--esecom-team-accent) 30%, transparent);
+}
+
+.esecom-team--design-minimal .esecom-team-card__contact li,
+.esecom-team--design-minimal .esecom-team-card__actions {
+	justify-content: center;
+}
+
+.esecom-team--design-minimal .esecom-team-card__actions {
+	padding-top: 0.6rem;
+}
+
+.esecom-team--design-minimal .esecom-team-card__more {
+	margin-left: 0;
+}
+
+/* Design: Nebeneinander */
+.esecom-team--design-horizontal .esecom-team-card {
+	flex-direction: row;
+	align-items: stretch;
+	overflow: hidden;
+	border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+	border-radius: var(--esecom-team-radius);
+	background: color-mix(in srgb, #fff 92%, transparent);
+	color: #1f2328;
+}
+
+.esecom-team--design-horizontal .esecom-team-card__media {
+	flex: 0 0 38%;
+	max-width: 280px;
+}
+
+.esecom-team--design-horizontal.esecom-team--image-round .esecom-team-card__media {
+	flex-basis: 30%;
+	align-self: center;
+	width: auto;
+	max-width: 180px;
+	margin: 1.3rem 0 1.3rem 1.3rem;
+}
+
+.esecom-team--design-horizontal.esecom-team--image-portrait .esecom-team-card__media,
+.esecom-team--design-horizontal.esecom-team--image-square .esecom-team-card__media,
+.esecom-team--design-horizontal.esecom-team--image-landscape .esecom-team-card__media {
+	align-self: stretch;
+	aspect-ratio: auto;
+	min-height: 100%;
+}
+
+.esecom-team--design-horizontal.esecom-team--image-square .esecom-team-card__media {
+	flex-basis: 32%;
+	aspect-ratio: 1;
+	align-self: flex-start;
+	min-height: 0;
+}
+
+.esecom-team--design-horizontal.esecom-team--image-portrait .esecom-team-card__media {
+	aspect-ratio: 3 / 4;
+	align-self: flex-start;
+	min-height: 0;
+}
+
+.esecom-team--design-horizontal.esecom-team--image-landscape .esecom-team-card__media {
+	flex-basis: 45%;
+	max-width: 360px;
+}
+
+.esecom-team--design-horizontal .esecom-team-card__body {
+	padding: 1.3rem 1.5rem;
+}
+
+@container (max-width: 460px) {
+	.esecom-team--design-horizontal .esecom-team-card__media {
+		max-width: 38%;
+	}
+
+	.esecom-team--design-horizontal .esecom-team-card__body {
+		padding: 1rem 1.1rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.esecom-team--design-horizontal .esecom-team-card {
+		flex-direction: column;
+	}
+
+	.esecom-team--design-horizontal .esecom-team-card__media,
+	.esecom-team--design-horizontal.esecom-team--image-square .esecom-team-card__media,
+	.esecom-team--design-horizontal.esecom-team--image-portrait .esecom-team-card__media,
+	.esecom-team--design-horizontal.esecom-team--image-landscape .esecom-team-card__media {
+		flex-basis: auto;
+		width: 100%;
+		max-width: none;
+	}
+
+	.esecom-team--design-horizontal.esecom-team--image-round .esecom-team-card__media {
+		width: 50%;
+		margin: 1.3rem auto 0;
+	}
+}
+
+/* Design: Overlay */
+.esecom-team--design-overlay .esecom-team-card {
+	overflow: hidden;
+	border-radius: var(--esecom-team-radius);
+	background: #111;
+	color: #fff;
+}
+
+.esecom-team--design-overlay .esecom-team-card__body {
+	position: absolute;
+	inset: auto 0 0;
+	gap: 0.2rem;
+	padding: 4rem 1.2rem 1.1rem;
+	background: linear-gradient(to top, rgba(10, 14, 22, 0.92) 0%, rgba(10, 14, 22, 0.75) 55%, rgba(10, 14, 22, 0) 100%);
+}
+
+.esecom-team--design-overlay .esecom-team-card__position {
+	color: #fff;
+	opacity: 0.9;
+}
+
+.esecom-team--design-overlay .esecom-team-card__meta,
+.esecom-team--design-overlay .esecom-team-card__text,
+.esecom-team--design-overlay .esecom-team-card__languages {
+	color: rgba(255, 255, 255, 0.78);
+}
+
+.esecom-team--design-overlay .esecom-team-icon {
+	color: #fff;
+}
+
+.esecom-team--design-overlay .esecom-team-card__icon {
+	border-color: rgba(255, 255, 255, 0.5);
+}
+
+.esecom-team--design-overlay .esecom-team-card__icon:hover {
+	border-color: var(--esecom-team-accent);
+}
+
+.esecom-team--design-overlay .esecom-team-card__more,
+.esecom-team--design-overlay .esecom-team-card__name a:hover {
+	color: #fff;
+}
+
+/* Details erst bei Hover/Fokus; auf Touch-Geräten immer sichtbar. */
+@media (hover: hover) {
+	.esecom-team--design-overlay .esecom-team-card__text,
+	.esecom-team--design-overlay .esecom-team-card__contact,
+	.esecom-team--design-overlay .esecom-team-card__actions,
+	.esecom-team--design-overlay .esecom-team-card__languages {
+		max-height: 0;
+		overflow: hidden;
+		opacity: 0;
+		transition: max-height 0.35s ease, opacity 0.25s ease;
+	}
+
+	.esecom-team--design-overlay .esecom-team-card__actions {
+		padding-top: 0;
+	}
+
+	.esecom-team--design-overlay .esecom-team-card:hover .esecom-team-card__text,
+	.esecom-team--design-overlay .esecom-team-card:hover .esecom-team-card__contact,
+	.esecom-team--design-overlay .esecom-team-card:hover .esecom-team-card__actions,
+	.esecom-team--design-overlay .esecom-team-card:hover .esecom-team-card__languages,
+	.esecom-team--design-overlay .esecom-team-card:focus-within .esecom-team-card__text,
+	.esecom-team--design-overlay .esecom-team-card:focus-within .esecom-team-card__contact,
+	.esecom-team--design-overlay .esecom-team-card:focus-within .esecom-team-card__actions,
+	.esecom-team--design-overlay .esecom-team-card:focus-within .esecom-team-card__languages {
+		max-height: 12rem;
+		opacity: 1;
+	}
+
+	.esecom-team--design-overlay .esecom-team-card:hover .esecom-team-card__actions,
+	.esecom-team--design-overlay .esecom-team-card:focus-within .esecom-team-card__actions {
+		padding-top: 0.6rem;
+	}
+
+	.esecom-team--design-overlay .esecom-team-card:hover .esecom-team-card__image {
+		transform: scale(1.04);
+	}
+}
+
+/* Design: Kompakte Liste */
+.esecom-team--design-compact .esecom-team__grid {
+	gap: 0;
+}
+
+.esecom-team--design-compact .esecom-team-card {
+	display: grid;
+	grid-template-columns: 3.5rem minmax(0, 1fr);
+	gap: 1rem;
+	align-items: center;
+	padding: 0.9rem 0;
+	border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.esecom-team--design-compact .esecom-team-card__media {
+	width: 3.5rem;
+	aspect-ratio: 1;
+	border-radius: 50%;
+}
+
+.esecom-team--design-compact .esecom-team-card__placeholder {
+	font-size: 1.1rem;
+}
+
+.esecom-team--design-compact .esecom-team-card__body {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 7.5rem;
+	gap: 0.15rem 1.5rem;
+	align-items: center;
+}
+
+.esecom-team--design-compact .esecom-team-card__body > :not(.esecom-team-card__contact):not(.esecom-team-card__actions) {
+	grid-column: 1;
+}
+
+.esecom-team--design-compact .esecom-team-card__name {
+	font-size: 1em;
+}
+
+.esecom-team--design-compact .esecom-team-card__contact {
+	grid-column: 2;
+	grid-row: 1 / span 4;
+	margin: 0;
+}
+
+.esecom-team--design-compact .esecom-team-card__actions {
+	grid-column: 3;
+	grid-row: 1 / span 4;
+	justify-content: flex-end;
+	margin: 0;
+	padding: 0;
+}
+
+.esecom-team--design-compact .esecom-team-card__text {
+	display: none;
+}
+
+@container (max-width: 560px) {
+	.esecom-team--design-compact .esecom-team-card__body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.esecom-team--design-compact .esecom-team-card__contact,
+	.esecom-team--design-compact .esecom-team-card__actions {
+		grid-column: 1;
+		grid-row: auto;
+		justify-content: flex-start;
+		margin-top: 0.4rem;
+	}
+}
+
+/* Profilseite */
+.esecom-team-profile {
+	margin-bottom: 2rem;
+}
+
+.esecom-team-profile .esecom-team-card__name {
+	display: none;
+}
+
+/* Hinweis für Redakteure */
+.esecom-team__notice {
+	padding: 1rem 1.25rem;
+	border: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
+	border-radius: 8px;
+	font-size: 0.9em;
+	opacity: 0.8;
+}
