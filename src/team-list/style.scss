@@ -45,10 +45,16 @@
 		}
 	}
 
-	input {
+	// Attribut-Selektor erhöht die Spezifität: Themes wie Kadence gestalten input[type="search"] selbst.
+	input[type="search"] {
 		flex: 1;
 		min-width: 0;
+		margin: 0;
+		padding: 0;
 		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		outline: none;
 		background: transparent;
 		font: inherit;
 		color: #111;

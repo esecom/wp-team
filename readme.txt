@@ -109,6 +109,7 @@ To build it yourself, run `npm install && npm run build` in the plugin folder.
 
 = 1.0.1 =
 * Fix: Names now use the card's text colour instead of the theme's heading colour (e.g. dark names on dark overlay cards with Kadence).
+* Fix: The search field no longer shows a second border when the theme styles search inputs (e.g. Kadence).
 
 = 1.0.0 =
 * First release.
