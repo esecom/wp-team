@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" fill="#183A61"/>
+  <!-- Karte -->
+  <rect x="40" y="52" width="176" height="152" rx="16" fill="#ffffff"/>
+  <!-- Personen -->
+  <g fill="#D4E6FA">
+    <circle cx="88" cy="104" r="17"/>
+    <path d="M58 158c0-18 13-30 30-30s30 12 30 30v6H58z"/>
+    <circle cx="168" cy="104" r="17"/>
+    <path d="M138 158c0-18 13-30 30-30s30 12 30 30v6h-60z"/>
+  </g>
+  <g fill="#2F66B3">
+    <circle cx="128" cy="96" r="21"/>
+    <path d="M91 164c0-22 16-37 37-37s37 15 37 37v8H91z"/>
+  </g>
+  <!-- Akzent -->
+  <rect x="96" y="182" width="64" height="8" rx="4" fill="#CE0058"/>
+</svg>

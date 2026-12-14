@@ -506,7 +506,7 @@
 
 .esecom-team--design-compact .esecom-team-card__body {
 	display: grid;
-	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 7.5rem;
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 9rem;
 	gap: 0.15rem 1.5rem;
 	align-items: center;
 }
