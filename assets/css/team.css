@@ -111,6 +111,8 @@
 
 .esecom-team-card__name {
 	margin: 0;
+	/* Farbe der Karte übernehmen, nicht die Überschriftenfarbe des Themes (z. B. Kadence). */
+	color: inherit;
 	font-size: 1.15em;
 	font-weight: 600;
 	line-height: 1.25;
@@ -412,6 +414,10 @@
 	gap: 0.2rem;
 	padding: 4rem 1.2rem 1.1rem;
 	background: linear-gradient(to top, rgba(10, 14, 22, 0.92) 0%, rgba(10, 14, 22, 0.75) 55%, rgba(10, 14, 22, 0) 100%);
+}
+
+.esecom-team--design-overlay .esecom-team-card__name {
+	color: #fff;
 }
 
 .esecom-team--design-overlay .esecom-team-card__position {
