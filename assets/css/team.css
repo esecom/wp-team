@@ -43,7 +43,7 @@
 	}
 }
 
-/* Karte – Grundlage */
+/* Karte – Grundlage. Abstände in der Karte mit .esecom-team davor, damit Theme-Regeln wie „.entry-content p { margin-bottom }“ sie nicht überschreiben. */
 .esecom-team-card {
 	position: relative;
 	display: flex;
@@ -109,7 +109,7 @@
 	min-width: 0;
 }
 
-.esecom-team-card__name {
+.esecom-team .esecom-team-card__name {
 	margin: 0;
 	/* Farbe der Karte übernehmen, nicht die Überschriftenfarbe des Themes (z. B. Kadence). */
 	color: inherit;
@@ -127,15 +127,15 @@
 	color: var(--esecom-team-accent);
 }
 
-.esecom-team-card__position {
+.esecom-team .esecom-team-card__position {
 	margin: 0;
 	color: var(--esecom-team-accent);
 	font-weight: 500;
 	line-height: 1.35;
 }
 
-.esecom-team-card__meta,
-.esecom-team-card__languages {
+.esecom-team .esecom-team-card__meta,
+.esecom-team .esecom-team-card__languages {
 	margin: 0;
 	color: var(--esecom-team-muted);
 	font-size: 0.85em;
@@ -147,14 +147,14 @@
 	gap: 0.4em;
 }
 
-.esecom-team-card__text {
+.esecom-team .esecom-team-card__text {
 	margin: 0.25rem 0 0;
 	color: var(--esecom-team-muted);
 	font-size: 0.92em;
 	line-height: 1.5;
 }
 
-.esecom-team-card__bio {
+.esecom-team .esecom-team-card__bio {
 	margin-top: 0.5rem;
 	font-size: 0.95em;
 	line-height: 1.6;
@@ -164,7 +164,7 @@
 	margin-top: 0;
 }
 
-.esecom-team-card__contact {
+.esecom-team .esecom-team-card__contact {
 	display: flex;
 	flex-direction: column;
 	gap: 0.3rem;
@@ -174,7 +174,7 @@
 	font-size: 0.92em;
 }
 
-.esecom-team-card__contact li {
+.esecom-team .esecom-team-card__contact li {
 	display: flex;
 	align-items: center;
 	gap: 0.55em;
@@ -413,7 +413,7 @@
 	inset: auto 0 0;
 	gap: 0.2rem;
 	padding: 4rem 1.2rem 1.1rem;
-	background: linear-gradient(to top, rgba(10, 14, 22, 0.92) 0%, rgba(10, 14, 22, 0.75) 55%, rgba(10, 14, 22, 0) 100%);
+	background: linear-gradient(to top, rgba(10, 14, 22, 0.85) 0%, rgba(10, 14, 22, 0.55) 50%, rgba(10, 14, 22, 0) 100%);
 }
 
 .esecom-team--design-overlay .esecom-team-card__name {
@@ -448,6 +448,14 @@
 	color: #fff;
 }
 
+/* Im Raster: Funktion immer zwei Zeilen hoch, damit die Namen nebeneinander auf einer Höhe stehen. */
+@media (min-width: 601px) {
+	.esecom-team .esecom-team--design-overlay .esecom-team-card__position,
+	.esecom-team.esecom-team--design-overlay .esecom-team-card__position {
+		min-height: calc(2 * 1.35em);
+	}
+}
+
 /* Details erst bei Hover/Fokus; auf Touch-Geräten immer sichtbar. */
 @media (hover: hover) {
 	.esecom-team--design-overlay .esecom-team-card__text,
@@ -455,9 +463,11 @@
 	.esecom-team--design-overlay .esecom-team-card__actions,
 	.esecom-team--design-overlay .esecom-team-card__languages {
 		max-height: 0;
+		/* Hebt den Abstand (gap) der Karte auf, damit eingeklappte Details keinen Platz belegen. */
+		margin-top: -0.35rem;
 		overflow: hidden;
 		opacity: 0;
-		transition: max-height 0.35s ease, opacity 0.25s ease;
+		transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.35s ease;
 	}
 
 	.esecom-team--design-overlay .esecom-team-card__actions {
@@ -473,6 +483,7 @@
 	.esecom-team--design-overlay .esecom-team-card:focus-within .esecom-team-card__actions,
 	.esecom-team--design-overlay .esecom-team-card:focus-within .esecom-team-card__languages {
 		max-height: 12rem;
+		margin-top: 0.4rem;
 		opacity: 1;
 	}
 
@@ -573,4 +584,24 @@
 	border-radius: 8px;
 	font-size: 0.9em;
 	opacity: 0.8;
+}
+
+/* Option „Auf dem Handy seitlich wischen“: Karten nebeneinander mit Einrasten, ohne JavaScript. */
+@media (max-width: 600px) {
+	.esecom-team--slider .esecom-team__grid {
+		display: flex;
+		overflow-x: auto;
+		gap: 0.9rem;
+		margin-inline: calc(-1 * var(--esecom-team-slider-bleed, 0px));
+		padding: 0 var(--esecom-team-slider-bleed, 0px) 0.6rem;
+		scroll-snap-type: x mandatory;
+		scroll-padding-inline: var(--esecom-team-slider-bleed, 0px);
+		overscroll-behavior-x: contain;
+		scrollbar-width: thin;
+	}
+
+	.esecom-team--slider .esecom-team__grid > * {
+		flex: 0 0 78%;
+		scroll-snap-align: start;
+	}
 }

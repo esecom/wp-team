@@ -85,6 +85,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		groupByDepartment,
 		groupHeadingTag,
 		design,
+		mobileSlider,
 	} = attributes;
 
 	return (
@@ -108,6 +109,23 @@ export default function Edit( { attributes, setAttributes } ) {
 								'Fewer columns are used automatically on narrow screens.',
 								'esecom-team'
 							) }
+						/>
+					) }
+					{ design !== 'compact' && (
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label={ __(
+								'Swipe sideways on phones',
+								'esecom-team'
+							) }
+							help={ __(
+								'On narrow screens the cards sit side by side and can be swiped instead of stacked.',
+								'esecom-team'
+							) }
+							checked={ mobileSlider }
+							onChange={ ( value ) =>
+								setAttributes( { mobileSlider: value } )
+							}
 						/>
 					) }
 				</DesignPanel>

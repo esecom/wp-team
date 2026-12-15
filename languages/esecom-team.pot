@@ -751,3 +751,11 @@ msgstr ""
 msgctxt "block keyword"
 msgid "kontakt"
 msgstr ""
+
+#: build/team-list/index.js:1
+msgid "Swipe sideways on phones"
+msgstr ""
+
+#: build/team-list/index.js:1
+msgid "On narrow screens the cards sit side by side and can be swiped instead of stacked."
+msgstr ""

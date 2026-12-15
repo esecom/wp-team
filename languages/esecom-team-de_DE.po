@@ -751,3 +751,11 @@ msgstr "Zusätzliche Mitarbeiter"
 #: build/team-list/index.js:1
 msgid "Shown in addition to the selection above, e.g. all of sales plus the managing director."
 msgstr "Werden zusätzlich zur Auswahl oben angezeigt, z. B. alle aus dem Vertrieb plus die Geschäftsführung."
+
+#: build/team-list/index.js:1
+msgid "Swipe sideways on phones"
+msgstr "Auf dem Handy seitlich wischen"
+
+#: build/team-list/index.js:1
+msgid "On narrow screens the cards sit side by side and can be swiped instead of stacked."
+msgstr "Auf schmalen Bildschirmen stehen die Karten nebeneinander und lassen sich wischen, statt untereinander zu stehen."
