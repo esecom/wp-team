@@ -4,7 +4,7 @@ Tags: team, staff, employees, contact person, block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,9 @@ The editor scripts in the build/ folder are compiled. The human-readable source 
 To build it yourself, run `npm install && npm run build` in the plugin folder.
 
 == Changelog ==
+
+= 1.1.1 =
+* Security: Block output is now escaped with wp_kses() right before it is printed, email addresses are escaped after antispambot().
 
 = 1.1.0 =
 * New: Team Overview option "Swipe sideways on phones" – on narrow screens the cards sit side by side and can be swiped.

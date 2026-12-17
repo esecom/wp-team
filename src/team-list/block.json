@@ -11,7 +11,7 @@
 	],
 	"render": "file:./render.php",
 	"name": "esecom-team/team-list",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"title": "Team Overview",
 	"icon": "groups",
 	"description": "Shows all or selected staff members as a grid, optionally filtered by department and location.",

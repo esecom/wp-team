@@ -21,13 +21,16 @@ if ( '' === $esecom_team_html ) {
 	return;
 }
 
-printf(
-	'<div %1$s>%2$s</div>',
-	get_block_wrapper_attributes( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- von WordPress maskiert.
-		array(
-			'class' => 'esecom-team ' . Renderer::modifier_classes( $esecom_team_options ),
-			'style' => $esecom_team_accent ? '--esecom-team-accent:' . $esecom_team_accent : '',
-		)
+echo wp_kses(
+	sprintf(
+		'<div %1$s>%2$s</div>',
+		get_block_wrapper_attributes(
+			array(
+				'class' => 'esecom-team ' . Renderer::modifier_classes( $esecom_team_options ),
+				'style' => $esecom_team_accent ? '--esecom-team-accent:' . $esecom_team_accent : '',
+			)
+		),
+		$esecom_team_html
 	),
-	$esecom_team_html // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- im Renderer maskiert.
+	Renderer::allowed_html()
 );

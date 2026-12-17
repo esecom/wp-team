@@ -223,8 +223,8 @@ class Renderer {
 				'<li>%1$s<span class="screen-reader-text">%2$s: </span><a href="mailto:%3$s">%4$s</a></li>',
 				self::icon( 'email' ),
 				esc_html__( 'Email', 'esecom-team' ),
-				antispambot( $email, 1 ),
-				antispambot( $email )
+				esc_attr( antispambot( $email, 1 ) ),
+				esc_html( antispambot( $email ) )
 			);
 		}
 
@@ -495,5 +495,83 @@ class Renderer {
 		}
 
 		return '<svg class="esecom-team-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="currentColor">' . $paths[ $name ] . '</svg>';
+	}
+
+	/**
+	 * Erlaubtes HTML für die Ausgabe der Blöcke und der Profilkarte.
+	 *
+	 * Grundlage ist das Beitrags-HTML von WordPress, ergänzt um Symbole (SVG),
+	 * Suchfeld, Filterknöpfe und die Bildattribute für responsive Fotos.
+	 *
+	 * @return array<string, array<string, bool>>
+	 */
+	public static function allowed_html(): array {
+		static $allowed = null;
+		if ( null !== $allowed ) {
+			return $allowed;
+		}
+
+		$allowed = wp_kses_allowed_html( 'post' );
+		$extra   = array(
+			'svg'    => array(
+				'viewbox'   => true,
+				'width'     => true,
+				'height'    => true,
+				'fill'      => true,
+				'focusable' => true,
+				'xmlns'     => true,
+			),
+			'path'   => array(
+				'd'    => true,
+				'fill' => true,
+			),
+			'input'  => array(
+				'type'        => true,
+				'placeholder' => true,
+				'name'        => true,
+				'value'       => true,
+			),
+			'label'  => array( 'for' => true ),
+			'button' => array( 'type' => true ),
+			'img'    => array(
+				'srcset'        => true,
+				'sizes'         => true,
+				'loading'       => true,
+				'decoding'      => true,
+				'fetchpriority' => true,
+			),
+			'a'      => array( 'download' => true ),
+		);
+		foreach ( $extra as $tag => $attributes ) {
+			$allowed[ $tag ] = array_merge( $allowed[ $tag ] ?? array(), $attributes );
+		}
+
+		// Gemeinsame Attribute für alle Elemente (Filter, Suche, Barrierefreiheit).
+		foreach ( $allowed as $tag => $attributes ) {
+			$allowed[ $tag ] = array_merge(
+				is_array( $attributes ) ? $attributes : array(),
+				array(
+					'class'            => true,
+					'id'               => true,
+					'style'            => true,
+					'title'            => true,
+					'role'             => true,
+					'hidden'           => true,
+					'tabindex'         => true,
+					'data-*'           => true,
+					'aria-hidden'      => true,
+					'aria-label'       => true,
+					'aria-labelledby'  => true,
+					'aria-describedby' => true,
+					'aria-pressed'     => true,
+					'aria-expanded'    => true,
+					'aria-controls'    => true,
+					'aria-current'     => true,
+					'aria-live'        => true,
+				)
+			);
+		}
+
+		return $allowed;
 	}
 }

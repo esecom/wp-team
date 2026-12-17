@@ -3,7 +3,7 @@
  * Plugin Name:       ESeCom Team – Staff Directory & Contact Persons
  * Plugin URI:        https://github.com/esecom/wp-team
  * Description:       Manage your team as staff members with photo, position, department and contact details, and show them with blocks for team overviews and single contact persons.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            ES eCommerce
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ESECOM_TEAM_VERSION', '1.1.0' );
+define( 'ESECOM_TEAM_VERSION', '1.1.1' );
 define( 'ESECOM_TEAM_FILE', __FILE__ );
 define( 'ESECOM_TEAM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ESECOM_TEAM_URL', plugin_dir_url( __FILE__ ) );

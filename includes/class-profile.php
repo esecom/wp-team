@@ -95,6 +95,6 @@ class Profile {
 			Renderer::card( $member, $options )
 		);
 
-		return $card . $content;
+		return wp_kses( $card, Renderer::allowed_html() ) . $content;
 	}
 }
